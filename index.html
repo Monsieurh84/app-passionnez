@@ -21,7 +21,7 @@ body{font-family:var(--sans);background:#D7D1C6;color:var(--ink);overscroll-beha
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .scroll{position:absolute;top:92px;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:124px}
-.annbar{position:absolute;top:62px;left:0;right:0;height:30px;z-index:39;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+.annbar{position:absolute;top:62px;left:0;right:0;height:28px;z-index:39;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 .fam .ph img{width:100%;height:100%;object-fit:cover}
 .view{display:none}.view.on{display:block;animation:fade .32s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .nav a svg{width:22px;height:22px;stroke-width:1.5}
 .nav a.on{color:var(--ink)}
 .nav a.spacer{pointer-events:none}
-.center{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:radial-gradient(130% 130% at 32% 24%,#2d271e,#141210);border:4px solid var(--paper);display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.6);z-index:60}
+.center{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:radial-gradient(130% 130% at 32% 24%,#2d271e,#141210);border:4px solid var(--paper);display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.45);z-index:60;overflow:hidden;background:var(--paper)}.center .cemb{display:block;width:100%;height:100%;background-image:url('https://lespassionnez.com/cdn/shop/files/les_passionez_logo_marron_xcligne.png?v=1789585366&width=520');background-repeat:no-repeat;background-position:7% center;background-size:auto 132%;box-shadow:inset 0 0 0 1px rgba(140,106,63,.30)}
 .center .mono{color:var(--goldlt);font-size:19px}
 .center:active{transform:translateX(-50%) scale(.93)}
 /* sheet */
@@ -429,7 +429,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     <a class="spacer"></a>
     <a id="n-journal" onclick="go('journal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 5h10a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5Z"/><path d="M9 9h6M9 13h6"/></svg>Journal</a>
     <a id="n-compte" onclick="go('compte')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.2-3.4 4-5 7-5s5.8 1.6 7 5"/></svg>Compte</a>
-    <button class="center" onclick="openMenu()"><span style="font-family:var(--serif);color:var(--goldlt);font-size:25px;font-weight:400">P</span></button>
+    <button class="center" onclick="openMenu()"><span class="cemb"></span></button>
   </nav>
 
   <div class="scrim" id="scrim" onclick="closeMenu()"></div>
