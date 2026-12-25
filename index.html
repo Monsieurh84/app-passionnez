@@ -20,7 +20,7 @@ body{font-family:var(--sans);background:#D7D1C6;color:var(--ink);overscroll-beha
 .serif{font-family:var(--serif)}.mono{font-family:var(--mono)}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-.scroll{position:absolute;top:92px;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:124px}
+.scroll{position:absolute;top:92px;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:150px}
 .annbar{position:absolute;top:62px;left:0;right:0;height:28px;z-index:39;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 .fam .ph img{width:100%;height:100%;object-fit:cover}
 .view{display:none}.view.on{display:block;animation:fade .32s ease}
@@ -287,6 +287,28 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .strate:last-child:before{display:none}
 .strate:after{content:"";position:absolute;left:-19px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--paper)}
 .wmlogo{height:30px;width:auto;max-width:210px;object-fit:contain}
+.pz-fi{fill:none}.pz-fi-or{fill:var(--gold);stroke:none}
+.fam .ph.ic{background:linear-gradient(160deg,#fff,var(--paper));color:var(--ink);display:grid;place-items:center}
+.fam .ph.ic:after{display:none}
+.fam .ph.ic .pz-fi{width:54%;height:54%;stroke:var(--ink)}
+#pv-pyr{padding-left:0}
+.moui{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:16px;box-shadow:var(--sh-sm)}
+.moui-viz{display:flex;justify-content:center}
+.moui-viz svg{width:100%;max-width:108px;height:auto}
+.moui-lv{display:flex;flex-direction:column;gap:13px}
+.molv{border-left:2px solid var(--gold);padding-left:12px}
+.molv[data-z=tete]{border-color:#C6827A}
+.molv[data-z=coeur]{border-color:#A8481F}
+.molv[data-z=fond]{border-color:#7A5230}
+.molv .k{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--gold)}
+.molv .n{margin-top:7px;display:flex;flex-wrap:wrap;gap:7px}
+.pz-mo__papier{fill:#FCF8F0}
+.pz-mo__contour{fill:none;stroke:rgba(90,54,32,.28);stroke-width:1.3}
+.pz-mo__pli{stroke:rgba(90,54,32,.09);stroke-width:1;fill:none}
+.pz-mo__front{fill:none;stroke:rgba(90,54,32,.26);stroke-width:1.1}
+.pz-mo__reperes line{stroke:rgba(90,54,32,.32);stroke-width:1}
+.pz-mo__reperes text{fill:#7A5230;font-family:var(--serif);font-size:18px}
+.pz-mo__ombre{fill:rgba(58,42,30,.13)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F7F1E7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Les Passionnez"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
@@ -366,9 +388,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
         <div class="sec" style="padding:20px 0 0"><div class="h2">Dans le même esprit</div></div>
       </div>
       <div class="hscroll" id="pv-reco"></div><div style="height:30px"></div>
-      <div class="buybar"><div class="pz"><span class="p" id="pv-price">—</span><span class="o" id="pv-old"></span></div>
-        <button class="btn ghost" id="pv-sampbtn" onclick="toast('Échantillon ajouté')" style="padding:14px 16px">Échantillon</button>
-        <button class="btn gold" onclick="addCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5v14"/></svg>Panier</button></div>
+      
     </section>
 
     <section class="view" id="v-conseil">
@@ -423,6 +443,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     </section>
   </div>
 
+  <div class="buybar" id="buybar" style="display:none"><div class="pz"><span class="p" id="pv-price">—</span><span class="o" id="pv-old"></span></div>
+        <button class="btn ghost" id="pv-sampbtn" onclick="toast('Échantillon ajouté')" style="padding:14px 16px">Échantillon</button>
+        <button class="btn gold" onclick="addCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5v14"/></svg>Panier</button></div>
   <nav class="nav">
     <a id="n-accueil" class="on" onclick="go('accueil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>Accueil</a>
     <a id="n-boutique" onclick="go('boutique')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Boutique</a>
@@ -479,7 +502,7 @@ function card(p){const off=p.old?`<div class="tag">-${Math.round((1-p.price/p.ol
  return `<div class="pc" onclick="openP(${p.id})"><div class="v">${off}<img src="${p.img}" alt=""><div class="stk"><i></i>En stock</div>
   <div class="fav" onclick="event.stopPropagation();toast('Ajouté aux favoris')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></div></div>
   <div class="m"><div class="mn">${p.maison}</div><div class="nm">${p.name}</div><div class="pr"><b>dès ${p.price} €</b><span class="fa">${p.fam}</span></div></div></div>`;}
-function famThumb(f){const g=FAM_GRAD[f]||["#8c6a3f","#4a2c12"];const im=FAM_IMG[f];return `<button class="fam" onclick="setFilter('${f}')"><div class="ph" style="background:${im?"#fff":`linear-gradient(145deg,${g[0]},${g[1]})`}">${im?`<img src="${im}">`:""}</div><div class="nm">${f}</div></button>`;}
+function famThumb(f){const ic=FAMICON[f];const inr=ic?`<div class="ph ic"><svg class="pz-fi" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></div>`:`<div class="ph" style="background:linear-gradient(145deg,#8c6a3f,#4a2c12)"></div>`;return `<button class="fam" onclick="setFilter('${f}')">${inr}<div class="nm">${f}</div></button>`;}
 function renderHome(){$("#homeProducts").innerHTML=P.slice(0,6).map(card).join("");$("#homeFamilies").innerHTML=FAMILIES.map(famThumb).join("");}
 let curFilter="Tout";
 function renderShop(){$("#filterChips").innerHTML=["Tout",...FAMILIES].map(f=>`<button class="chip ${f===curFilter?'on':''}" onclick="setFilter('${f}')">${f}</button>`).join("");
@@ -494,8 +517,9 @@ function openP(id){const p=P.find(x=>x.id===id);curP=p;curFmt=0;
  $("#pv-tag").style.display=p.old?"block":"none";
  $("#pv-fmt").innerHTML=`<button class="on" onclick="setFmt(0)"><div class="f">100 ml</div><div class="p">Grand format</div></button><button onclick="setFmt(1)"><div class="f">Échantillon 2 ml</div><div class="p">Découverte</div></button>`;
  updPrice();
- const str=(n,t,tm,arr)=>`<div class="strate"><div class="st"><h4>${n}</h4><span class="tm">${tm}</span></div><div class="mt">${arr.map(m=>`<span class="ntag"><span class="e">${ne(m)}</span>${m}</span>`).join("")}</div></div>`;
- $("#pv-pyr").innerHTML=str("Tête","Les premières minutes","0 min",p.tete)+str("Cœur","Après 30 minutes","30 min",p.coeur)+str("Fond","Jusqu'à 10 heures","10 h",p.fond);
+ const MOSVG=`<svg class="pz-mo__svg" viewBox="0 0 300 580" role="img" aria-label="Lecture sur la mouillette"><defs><clipPath id="moP-pz"><path d="M118 42c0-14 11-24 32-24s32 10 32 24v420l-32 76-32-76Z"></path></clipPath><filter id="moB-pz" x="-40%" y="-20%" width="180%" height="140%"><feGaussianBlur stdDeviation="11"></feGaussianBlur></filter><linearGradient id="moT-pz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6827A" stop-opacity="0"></stop><stop offset=".45" stop-color="#C6827A" stop-opacity=".85"></stop><stop offset="1" stop-color="#C6827A" stop-opacity=".25"></stop></linearGradient><linearGradient id="moC-pz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8481F" stop-opacity=".2"></stop><stop offset=".5" stop-color="#A8481F" stop-opacity=".9"></stop><stop offset="1" stop-color="#A8481F" stop-opacity=".3"></stop></linearGradient><linearGradient id="moF-pz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5230" stop-opacity=".3"></stop><stop offset=".55" stop-color="#7A5230" stop-opacity=".95"></stop><stop offset="1" stop-color="#7A5230" stop-opacity=".8"></stop></linearGradient></defs><ellipse class="pz-mo__ombre" cx="152" cy="546" rx="54" ry="7"></ellipse><path class="pz-mo__papier" d="M118 42c0-14 11-24 32-24s32 10 32 24v420l-32 76-32-76Z"></path><g clip-path="url(#moP-pz)"><g class="pz-mo__jus" filter="url(#moB-pz)"><rect x="104" y="356" width="92" height="140" fill="url(#moF-pz)"></rect><rect x="104" y="232" width="92" height="132" fill="url(#moC-pz)"></rect><rect x="104" y="104" width="92" height="136" fill="url(#moT-pz)"></rect></g><path class="pz-mo__front" d="M112 104c14 6 26-6 40 0s26 6 40-2"></path></g><path class="pz-mo__contour" d="M118 42c0-14 11-24 32-24s32 10 32 24v420l-32 76-32-76Z"></path><path class="pz-mo__pli" d="M150 24v496"></path><g class="pz-mo__reperes"><line x1="190" y1="170" x2="252" y2="170"></line><line x1="190" y1="298" x2="252" y2="298"></line><line x1="190" y1="426" x2="252" y2="426"></line><text x="258" y="174">t\u00eate</text><text x="258" y="302">c\u0153ur</text><text x="258" y="430">fond</text></g></svg>`;
+ const lv=(z,k,arr)=>`<div class="molv" data-z="${z}"><span class="k">${k}</span><div class="n">${(arr||[]).map(m=>`<span class="ntag"><span class="e">${ne(m)}</span>${m}</span>`).join("")}</div></div>`;
+ $("#pv-pyr").innerHTML=`<div class="moui"><div class="moui-viz">${MOSVG}</div><div class="moui-lv">${lv("tete","T\u00eate \u00b7 0\u201315 min",p.tete)}${lv("coeur","C\u0153ur \u00b7 15 min\u20133 h",p.coeur)}${lv("fond","Fond \u00b7 3\u201310 h",p.fond)}</div></div>`;
  const reco=P.filter(x=>x.fam===p.fam&&x.id!==p.id).concat(P.filter(x=>x.id!==p.id)).slice(0,6);$("#pv-reco").innerHTML=reco.map(card).join("");
  go('produit');$("#scroll").scrollTop=0;}
 function setFmt(i){curFmt=i;document.querySelectorAll('#pv-fmt button').forEach((b,k)=>b.classList.toggle('on',k===i));updPrice();}
@@ -518,7 +542,7 @@ function renderAcct(){const rows=[["Commandes","Suivi de colis en temps réel","
 function renderTimeline(){const T=[["Confirmée","Aujourd'hui · 10h02","done"],["En préparation","Aujourd'hui · 14h20","done"],["Prête à retirer","Votre commande vous attend en boutique","cur","EN COURS"],["Retirée","En attente de votre passage","lock"]];
  $("#timeline").innerHTML=T.map(t=>`<div class="tli ${t[2]}"><div class="nd">${t[2]==="done"?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff"><path d="m5 12 5 5 9-10"/></svg>':''}</div><div class="tx"><div class="t">${t[0]}</div><div class="s">${t[1]}</div></div>${t[3]?`<span class="tg">${t[3]}</span>`:''}</div>`).join("");}
 const VIEWS=["accueil","boutique","produit","conseil","coffret","journal","maisons","compte","suivi"];
-function go(v){VIEWS.forEach(x=>{const e=$("#v-"+x);if(e)e.classList.toggle("on",x===v);});["accueil","boutique","journal","compte"].forEach(x=>{const n=$("#n-"+x);if(n)n.classList.toggle("on",x===v);});$("#scroll").scrollTop=0;closeMenu();}
+function go(v){VIEWS.forEach(x=>{const e=$("#v-"+x);if(e)e.classList.toggle("on",x===v);});["accueil","boutique","journal","compte"].forEach(x=>{const n=$("#n-"+x);if(n)n.classList.toggle("on",x===v);});$("#scroll").scrollTop=0;var _bb=document.getElementById("buybar");if(_bb)_bb.style.display=(v==="produit")?"flex":"none";closeMenu();}
 function openMenu(){$("#scrim").classList.add("on");$("#sheet").classList.add("on");}
 function closeMenu(){$("#scrim").classList.remove("on");$("#sheet").classList.remove("on");}
 let cart=1;function addCart(){cart++;$("#cartN").textContent=cart;toast(curFmt===1?"Échantillon ajouté au panier":"Ajouté au panier");}
@@ -537,6 +561,7 @@ function accSearch(){const q=$("#accInput").value.trim().toLowerCase();if(!q){$(
  let r=P.map(p=>[p,sc(p)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);if(!r.length)r=P.slice(0,3);
  $("#accRes").innerHTML=`<div class="k" style="margin-bottom:12px">Accords les plus proches</div><div class="hscroll" style="padding-left:0;padding-right:0">${r.slice(0,4).map(card).join("")}</div>`;}
 
+const FAMICON={"Boisée": "<circle cx=\"24\" cy=\"24\" r=\"16\"></circle><circle cx=\"22.4\" cy=\"25.2\" r=\"11\"></circle><circle cx=\"21.2\" cy=\"26\" r=\"6.2\"></circle><circle class=\"pz-fi-or\" cx=\"20.6\" cy=\"26.4\" r=\"2\"></circle>", "Ambrée": "<path d=\"M24 8.5 36.5 17l-3 16.5-18.5 1.5L11.5 17.5Z\"></path><path d=\"M24 8.5 21 22.5l12.5 11\"></path><path d=\"M11.5 17.5 21 22.5 15 35\"></path><circle class=\"pz-fi-or\" cx=\"21\" cy=\"22.5\" r=\"2.4\"></circle>", "Florale": "<ellipse cx=\"24\" cy=\"13.5\" rx=\"5\" ry=\"8.5\"></ellipse><ellipse cx=\"24\" cy=\"13.5\" rx=\"5\" ry=\"8.5\" transform=\"rotate(72 24 24)\"></ellipse><ellipse cx=\"24\" cy=\"13.5\" rx=\"5\" ry=\"8.5\" transform=\"rotate(144 24 24)\"></ellipse><ellipse cx=\"24\" cy=\"13.5\" rx=\"5\" ry=\"8.5\" transform=\"rotate(216 24 24)\"></ellipse><ellipse cx=\"24\" cy=\"13.5\" rx=\"5\" ry=\"8.5\" transform=\"rotate(288 24 24)\"></ellipse><circle class=\"pz-fi-or\" cx=\"24\" cy=\"24\" r=\"2.6\"></circle>", "Fruitée": "<path d=\"M24 16.5c6 0 10.5 5 10.5 11.6C34.5 35.4 30 41.5 24 41.5S13.5 35.4 13.5 28.1c0-6.6 4.5-11.6 10.5-11.6Z\"></path><path d=\"M24 16.5V9\"></path><path d=\"M24.5 12c3.2-4 7.4-4.4 8.8-3 1.4 1.4-.8 5.4-4.7 6-2.3.4-3.9-.8-4.1-3Z\"></path><circle class=\"pz-fi-or\" cx=\"19.8\" cy=\"27\" r=\"2.1\"></circle>", "Orientale": "<rect x=\"11.5\" y=\"11.5\" width=\"25\" height=\"25\" rx=\"1.5\"></rect><rect x=\"11.5\" y=\"11.5\" width=\"25\" height=\"25\" rx=\"1.5\" transform=\"rotate(45 24 24)\"></rect><circle class=\"pz-fi-or\" cx=\"24\" cy=\"24\" r=\"2.6\"></circle>", "Cuir": "<path d=\"M14 11c3 2.2 6 2.2 9 0 3 2.2 6 2.2 9 0 2 4.2 1 7.2 3 9.2 2.2 2.2 3 5.2 1 7.2-2 2-1 5-3 8.2-3 4.6-8 3.4-10 1.2-2 2.2-7 3.4-10-1.2-2-3.2-1-6.2-3-8.2-2-2-1.2-5 1-7.2 2-2 1-5 3-9.2Z\"></path><path d=\"M15.5 24h17\" stroke-dasharray=\"2 3.4\"></path><circle class=\"pz-fi-or\" cx=\"24\" cy=\"24\" r=\"2.3\"></circle>", "Gourmande": "<path d=\"M24 8c5 8 7 19 4 28-1.5 4.5-6.5 4.5-8 0-3-9-1-20 4-28Z\"></path><path d=\"M25.5 12c2.4 7.6 2.8 17.4.8 24.4\"></path><path d=\"M24 8c1.6-2.2 3.2-2.8 4.8-2.4\"></path><circle cx=\"25.4\" cy=\"18.5\" r=\"1.1\"></circle><circle cx=\"22.2\" cy=\"31.5\" r=\"1.1\"></circle><circle class=\"pz-fi-or\" cx=\"22.6\" cy=\"25\" r=\"2.1\"></circle>", "Musquée": "<circle cx=\"16.5\" cy=\"27\" r=\"7.6\"></circle><circle cx=\"31.5\" cy=\"27\" r=\"7.6\"></circle><circle cx=\"24\" cy=\"19.5\" r=\"8.6\"></circle><path d=\"M9 36h30\"></path><circle class=\"pz-fi-or\" cx=\"24\" cy=\"27.6\" r=\"2.2\"></circle>", "Hespéridée": "<circle cx=\"24\" cy=\"24\" r=\"16\"></circle><circle cx=\"24\" cy=\"24\" r=\"12.5\"></circle><path d=\"M24 24V11.5M24 24l10.8-6.2M24 24l10.8 6.2M24 24v12.5M24 24l-10.8 6.2M24 24l-10.8-6.2\"></path><circle class=\"pz-fi-or\" cx=\"24\" cy=\"24\" r=\"2.4\"></circle>", "Chyprée": "<path d=\"M24 13.5c-3.8 0-6.3 1.6-7.3 4.5-3-1-5.6 1.6-4.2 4.2-2.6 2-1.6 5.6 1.4 6.2-1.4 2.6.5 5.6 3.5 4.8.9 2.6 3.9 3.6 6.6 1.6\"></path><path d=\"M24 13.5c3.8 0 6.3 1.6 7.3 4.5 3-1 5.6 1.6 4.2 4.2 2.6 2 1.6 5.6-1.4 6.2 1.4 2.6-.5 5.6-3.5 4.8-.9 2.6-3.9 3.6-6.6 1.6\"></path><path d=\"M24 13.5V38.5\"></path><path d=\"M24 24l-4.5-3.5M24 29l4.5-3.5\"></path><circle class=\"pz-fi-or\" cx=\"24\" cy=\"35.8\" r=\"2\"></circle>", "Aromatique": "<path d=\"M24 41V15\"></path><path d=\"M24 33.5 15.5 27M24 33.5l8.5-6.5M24 26.5 16.5 21M24 26.5l7.5-5.5M24 20l-6-4.5M24 20l6-4.5\"></path><circle class=\"pz-fi-or\" cx=\"24\" cy=\"10.6\" r=\"2\"></circle><path d=\"M24 15v-2.4\"></path>", "Aquatique": "<path d=\"M24 7c5.6 7.6 9.2 12.2 9.2 16.8a9.2 9.2 0 0 1-18.4 0C14.8 19.2 18.4 14.6 24 7Z\"></path><path d=\"M10.5 35.5c3.8 2.6 8.4 4 13.5 4s9.7-1.4 13.5-4\"></path><path d=\"M16 41.5c2.5 1.2 5.2 1.8 8 1.8s5.5-.6 8-1.8\"></path><circle class=\"pz-fi-or\" cx=\"20.4\" cy=\"21.5\" r=\"2.1\"></circle>"};
 const NOTEVOCAB=new Set(Object.keys(NCAT));
 const FAMORDER=["Boisée","Ambrée","Florale","Fruitée","Orientale","Cuir","Gourmande","Musquée","Hespéridée","Chyprée","Aromatique"];
 function famOf(tags){const low=tags.map(t=>t.toLowerCase());for(const f of FAMORDER){const k=f.toLowerCase();if(low.includes(k)||low.includes(k+"e")||(f==="Cuir"&&(low.includes("cuirée")||low.includes("cuiree"))))return f;}return "Boisée";}
