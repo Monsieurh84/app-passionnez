@@ -350,6 +350,15 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .promo .pi svg{width:20px;height:20px;stroke-width:1.5}
 .promo .pt{font-family:var(--serif);font-size:16px}
 .promo .ps{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--sub);text-transform:uppercase;margin-top:3px}
+.citem{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2)}
+.citem .v{width:50px;height:62px;background:#fff;border:1px solid var(--line2);border-radius:10px;overflow:hidden;flex:none;display:grid;place-items:center}
+.citem .v img{width:100%;height:100%;object-fit:contain;padding:4px}
+.citem .mn{font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
+.citem .t{font-family:var(--serif);font-size:15px;margin-top:2px}
+.citem .s{font-size:11px;color:var(--sub);margin-top:2px}
+.citem .qty{display:flex;align-items:center;gap:10px}
+.citem .qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:15px;color:var(--ink);cursor:pointer}
+.citem .qty span{font-family:var(--mono);font-size:13px;min-width:14px;text-align:center}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F7F1E7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Les Passionnez"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
@@ -359,7 +368,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     <a onclick="go('accueil')" style="display:flex;align-items:center;cursor:pointer"><img class="wmlogo" src="https://lespassionnez.com/cdn/shop/files/les_passionez_logo_marron_xcligne.png?v=1789585366&width=520" alt="Les Passionnez" onerror="this.remove();document.getElementById('wmtxt').style.display='block'"><div class="wm" id="wmtxt" style="display:none">Les Passionnez</div></a>
     <div class="hgrp">
       <button class="ic" onclick="openSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></button>
-      <button class="ic icw" onclick="go('suivi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="cartN">1</span></button>
+      <button class="ic icw" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="cartN">0</span></button>
     </div>
   </div>
   <div class="annbar">Livraison offerte dès 140 € · France &amp; Belgique · Retours sous 14 j</div>
@@ -472,9 +481,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   </div>
 
   <div class="buybar" id="buybar" style="display:none"><div class="pz"><span class="p" id="pv-price">—</span><span class="o" id="pv-old"></span></div>
-        <button class="btn ghost" id="pv-sampbtn" onclick="toast('Échantillon ajouté')" style="padding:14px 16px">Échantillon</button>
+        <button class="btn ghost" id="pv-sampbtn" onclick="addSample()" style="padding:14px 16px">Échantillon</button>
         <button class="btn gold" onclick="addCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5v14"/></svg>Panier</button></div>
   <div class="ssheet" id="ssheet"><div class="ssh-top"><input id="sInput" class="field" placeholder="Parfum, maison, famille, note…" oninput="runSearch()"><button class="ssh-x" onclick="closeSearch()">Fermer</button></div><div id="sRes"></div></div>
+  <div class="ssheet" id="cartsheet"><div class="ssh-top"><div class="h2" style="flex:1;margin:0">Votre panier</div><button class="ssh-x" onclick="closeCart()">Fermer</button></div><div id="cartItems"></div><div id="cartFoot" style="display:none;position:sticky;bottom:0;background:var(--paper);padding-top:14px;border-top:1px solid var(--line2);margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><span class="k">Total</span><span class="serif" id="cartTotal" style="font-size:24px">0 €</span></div><button class="btn gold" style="width:100%;justify-content:center" onclick="checkout()">Passer commande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m9 6 6 6-6 6"/></svg></button><div class="note" style="text-align:center;margin-top:8px">Paiement sécurisé sur lespassionnez.com</div></div></div>
   <nav class="nav">
     <a id="n-accueil" class="on" onclick="go('accueil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>Accueil</a>
     <a id="n-boutique" onclick="go('boutique')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Boutique</a>
@@ -573,7 +583,7 @@ const VIEWS=["accueil","boutique","produit","conseil","coffret","journal","maiso
 function go(v){VIEWS.forEach(x=>{const e=$("#v-"+x);if(e)e.classList.toggle("on",x===v);});["accueil","boutique","conseil","compte"].forEach(x=>{const n=$("#n-"+x);if(n)n.classList.toggle("on",x===v);});$("#scroll").scrollTop=0;var _bb=document.getElementById("buybar");if(_bb)_bb.style.display=(v==="produit")?"flex":"none";closeMenu();}
 function openMenu(){$("#scrim").classList.add("on");$("#sheet").classList.add("on");}
 function closeMenu(){$("#scrim").classList.remove("on");$("#sheet").classList.remove("on");}
-let cart=1;function addCart(){cart++;$("#cartN").textContent=cart;toast(curFmt===1?"Échantillon ajouté au panier":"Ajouté au panier");}
+let CART=[];function cartCount(){var n=CART.reduce(function(s,c){return s+c.q;},0);$("#cartN").textContent=n;}function addCart(){var p=curP;var v=(p.vars&&p.vars[curFmt])?p.vars[curFmt]:(p.vars&&p.vars[0]);if(!v||!v.id){toast("Indisponible en ligne");return;}var ex=CART.find(function(c){return c.id===v.id;});if(ex)ex.q++;else CART.push({id:v.id,q:1,name:p.name,maison:p.maison,fmt:v.t,price:v.price,img:p.img});cartCount();toast("Ajouté au panier");}function addSample(){var p=curP;if(!p.vars||!p.vars.length){return;}var idx=p.vars.findIndex(function(v){return /chantillon|2\s?ml|couverte/i.test(v.t);});if(idx<0)idx=p.vars.length-1;var v=p.vars[idx];if(!v.id){toast("Indisponible");return;}var ex=CART.find(function(c){return c.id===v.id;});if(ex)ex.q++;else CART.push({id:v.id,q:1,name:p.name,maison:p.maison,fmt:v.t,price:v.price,img:p.img});cartCount();toast("Échantillon ajouté");}function renderCart(){var g=document.getElementById("cartItems");var tot=CART.reduce(function(s,c){return s+c.price*c.q;},0);if(!CART.length){g.innerHTML='<div class="note">Votre panier est vide.</div>';document.getElementById("cartFoot").style.display="none";return;}document.getElementById("cartFoot").style.display="block";g.innerHTML=CART.map(function(c,i){return '<div class="citem"><div class="v"><img src="'+c.img+'"></div><div style="flex:1"><div class="mn">'+c.maison+'</div><div class="t">'+c.name+'</div><div class="s">'+c.fmt+' · '+c.price+' €</div></div><div class="qty"><button onclick="cartQty('+i+',-1)">−</button><span>'+c.q+'</span><button onclick="cartQty('+i+',1)">+</button></div></div>';}).join("");document.getElementById("cartTotal").textContent=tot.toFixed(0)+" €";}function cartQty(i,d){CART[i].q+=d;if(CART[i].q<=0)CART.splice(i,1);cartCount();renderCart();}function openCart(){renderCart();document.getElementById("cartsheet").classList.add("on");}function closeCart(){document.getElementById("cartsheet").classList.remove("on");}function checkout(){if(!CART.length){toast("Panier vide");return;}var perma=CART.map(function(c){return c.id+":"+c.q;}).join(",");window.open("https://lespassionnez.com/cart/"+perma,"_blank");}
 let tTO;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tTO);tTO=setTimeout(()=>t.classList.remove("on"),1600);}
 function conseilTab(w){$("#tab-diag").classList.toggle("on",w==="diag");$("#tab-acc").classList.toggle("on",w==="acc");$("#diagWrap").style.display=w==="diag"?"block":"none";$("#accWrap").style.display=w==="acc"?"block":"none";}
 function accordTab(){conseilTab('acc');}
@@ -610,7 +620,7 @@ async function loadLive(){
    if(notes.length<2)notes=notes.concat(tags.filter(t=>t.length>3&&!NOTEVOCAB.has(t)&&!/\d|ans|business|quotidien|soirée|séduction|femme|homme|unisexe|best|nouveauté|parfum|extrait|eau de/i.test(t)).slice(0,4));
    const te=notes.slice(0,2),co=notes.slice(2,4),fo=notes.slice(4,6);
    const ext=/extrait/i.test(conc);
-   var o={id:i+1,handle:p.handle,maison:p.vendor||"Les Passionnez",name:p.title,fam,genre:"Mixte",samp:6,conc,price,old:0,img:(p.images[0]||{}).src||"",imgs:(p.images||[]).map(function(x){return x.src;}),vars:(p.variants||[]).map(function(v){return {t:v.title,price:parseFloat(v.price)};}),perf:p.vendor||"",sil:ext?"Intense":"Modéré",silp:ext?88:64,tenp:ext?92:80,tete:te,coeur:co.length?co:te,fond:fo,mat:fam,sv:[],st:[],best:tags.some(t=>/best seller/i.test(t))};var _m=META[p.handle];if(_m){if(_m.te)o.tete=_m.te;if(_m.co)o.coeur=_m.co;if(_m.fo)o.fond=_m.fo;if(_m.f)o.fam=_m.f;if(_m.c)o.conc=/extrait/i.test(_m.c)?"Extrait":_m.c;if(_m.g)o.genre=_m.g;if(_m.sv)o.sv=_m.sv;if(_m.st)o.st=_m.st;}return o;
+   var o={id:i+1,handle:p.handle,maison:p.vendor||"Les Passionnez",name:p.title,fam,genre:"Mixte",samp:6,conc,price,old:0,img:(p.images[0]||{}).src||"",imgs:(p.images||[]).map(function(x){return x.src;}),vars:(p.variants||[]).map(function(v){return {t:v.title,price:parseFloat(v.price),id:v.id};}),perf:p.vendor||"",sil:ext?"Intense":"Modéré",silp:ext?88:64,tenp:ext?92:80,tete:te,coeur:co.length?co:te,fond:fo,mat:fam,sv:[],st:[],best:tags.some(t=>/best seller/i.test(t))};var _m=META[p.handle];if(_m){if(_m.te)o.tete=_m.te;if(_m.co)o.coeur=_m.co;if(_m.fo)o.fond=_m.fo;if(_m.f)o.fam=_m.f;if(_m.c)o.conc=/extrait/i.test(_m.c)?"Extrait":_m.c;if(_m.g)o.genre=_m.g;if(_m.sv)o.sv=_m.sv;if(_m.st)o.st=_m.st;}return o;
   });
   P.sort((a,b)=>(b.best?1:0)-(a.best?1:0));
   const present=FAMORDER.filter(f=>P.some(p=>p.fam===f));
