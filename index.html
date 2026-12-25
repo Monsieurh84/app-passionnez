@@ -359,6 +359,27 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .citem .qty{display:flex;align-items:center;gap:10px}
 .citem .qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:15px;color:var(--ink);cursor:pointer}
 .citem .qty span{font-family:var(--mono);font-size:13px;min-width:14px;text-align:center}
+/* nav */
+.nav a{font-family:var(--sans)!important;font-size:10.5px!important;font-weight:500!important;letter-spacing:.01em!important;color:var(--sub)}
+.nav a.on{color:var(--gold)}
+.nav a svg{width:22px!important;height:22px!important;stroke-width:1.6;margin-bottom:3px}
+.center{box-shadow:0 12px 26px -8px rgba(0,0,0,.55),0 0 0 1px rgba(140,106,63,.22)}
+.center .cemb{background-size:auto 72%}
+/* mouillette top+big, notes compact */
+.moui{display:block}
+.moui-viz{margin-bottom:4px}
+.moui-viz svg{height:220px;width:auto;max-width:150px;margin:0 auto 2px;display:block}
+.moui-lv{display:block}
+.molv{margin-top:12px}
+.molv .n .ntag{font-size:11px;padding:5px 9px;gap:5px}
+.molv .n .ntag .e{width:13px;height:13px}
+/* maisons redington */
+#v-maisons #noteChips{position:sticky;top:0;z-index:6;background:var(--paper)}
+#maisonsGrid .mh{background:none;border:none;border-bottom:1px solid var(--line2);border-radius:0;box-shadow:none;padding:16px 2px;margin:0}
+#maisonsGrid .mh .n{font-size:18px}
+.fav.on svg{fill:var(--gold);stroke:var(--gold)}
+.cofslots{flex-wrap:wrap}
+.cofslots i{width:28px;height:28px;font-size:11px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F7F1E7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Les Passionnez"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
@@ -388,7 +409,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <div class="sec"><div class="rowb"><div class="h2">Coups de cœur</div><button class="seelink" onclick="go('boutique')">Boutique ›</button></div></div>
       <div class="hscroll" id="homeProducts"></div>
       <div class="band"><div class="kk">Notre maison</div><h3>La boutique, à Aix-en-Provence</h3><p>Plus de 60 maisons de niche à découvrir au comptoir — conseil, essai et retrait de vos commandes.</p><div class="row"><div class="nez"><div class="n">43 av. Fortuné Ferrini</div><div class="s">Aix-en-Provence</div></div><div class="nez"><div class="n">Mardi – Samedi</div><div class="s">10h – 19h · retrait sous 2 h</div></div></div></div>
-      <div class="sec"><div class="rowb"><div class="h2">Offrir &amp; composer</div></div></div><div class="pad" style="padding-top:0;display:grid;grid-template-columns:1fr 1fr;gap:12px"><button class="promo" onclick="go('coffret')"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 9h16v11H4zM4 9l2-4h12l2 4M12 5v15"/></svg></div><div class="pt">Coffret à composer</div><div class="ps">5 échantillons</div></button><button class="promo" onclick="go('compte')"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 9h16v11H4zM4 9l2-4h12l2 4M12 5v15M8 5a2 2 0 1 1 4 0 2 2 0 1 1 4 0"/></svg></div><div class="pt">Carte cadeau</div><div class="ps">Dès 25 €</div></button></div>
+      <div class="sec"><div class="rowb"><div class="h2">Offrir &amp; composer</div></div></div><div class="pad" style="padding-top:0;display:grid;grid-template-columns:1fr 1fr;gap:12px"><button class="promo" onclick="go('coffret')"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 9h16v11H4zM4 9l2-4h12l2 4M12 5v15"/></svg></div><div class="pt">Coffret à composer</div><div class="ps">5 échantillons</div></button><button class="promo" onclick="window.open('https://lespassionnez.com/products/carte-cadeau','_blank')"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 9h16v11H4zM4 9l2-4h12l2 4M12 5v15M8 5a2 2 0 1 1 4 0 2 2 0 1 1 4 0"/></svg></div><div class="pt">Carte cadeau</div><div class="ps">Dès 25 €</div></button></div>
       </section>
 
     <section class="view" id="v-boutique">
@@ -401,7 +422,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
     <section class="view" id="v-produit">
       <div class="pv"><button class="back" onclick="go('boutique')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m15 5-7 7 7 7"/></svg></button>
-        <button class="sh" onclick="toast('Lien copié')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6h14v-6"/></svg></button>
+        <button class="sh" onclick="shareP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6h14v-6"/></svg></button>
         <img id="pv-img" src="" alt=""><div class="tag" id="pv-tag">OFFRE SPÉCIALE</div></div>
       <div class="pthumbs" id="pv-thumbs" style="display:none"></div>
       <div class="pbody">
@@ -437,12 +458,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
     <section class="view" id="v-coffret">
       <div class="pad" style="padding-bottom:6px"><div class="k">Coffret découverte</div><div class="h1">Composez le vôtre</div></div>
-      <div class="cof"><div><div class="kk" style="font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--goldlt);text-transform:uppercase">À composer · 5 × 2 ml</div><div class="big">Votre sélection,<br>votre découverte.</div></div></div>
-      <div class="pad" style="padding-top:18px"><div class="sub">Choisissez 5 échantillons. <b style="color:var(--ink);font-weight:400">Le montant du coffret est déduit</b> de votre premier grand format acheté.</div></div>
+      <div class="cof"><div><div class="kk" style="font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--goldlt);text-transform:uppercase">Coffret découverte · échantillons</div><div class="big">Votre sélection,<br>votre découverte.</div></div></div>
+      <div class="chips2" id="cofSize" style="padding:14px 22px 2px"></div>
+      <div class="chips" id="cofMaisons"></div>
+      <div class="pad" style="padding-top:8px"><div class="sub">Choisissez vos échantillons — le montant est déduit de votre premier grand format acheté.</div></div>
       <div class="cofslots" id="cofSlots"></div>
       <div class="pad" style="padding-top:0" id="cofList"></div><div style="height:20px"></div>
-      <div class="cofbar"><div class="pz"><span id="cofCount">0 / 5 choisis</span> · <b>30 €</b></div>
-        <button class="btn gold" onclick="toast('Coffret ajouté au panier')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5v14"/></svg>Ajouter</button></div>
+      <div class="cofbar"><div class="pz"><span id="cofCount">0 / 5</span> · <b id="cofPrice">30 €</b></div>
+        <button class="btn gold" onclick="validCof()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5v14"/></svg>Ajouter</button></div>
     </section>
 
     <section class="view" id="v-journal">
@@ -485,6 +508,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
         <button class="btn gold" onclick="addCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5v14"/></svg>Panier</button></div>
   <div class="ssheet" id="ssheet"><div class="ssh-top"><input id="sInput" class="field" placeholder="Parfum, maison, famille, note…" oninput="runSearch()"><button class="ssh-x" onclick="closeSearch()">Fermer</button></div><div id="sRes"></div></div>
   <div class="ssheet" id="cartsheet"><div class="ssh-top"><div class="h2" style="flex:1;margin:0">Votre panier</div><button class="ssh-x" onclick="closeCart()">Fermer</button></div><div id="cartItems"></div><div id="cartFoot" style="display:none;position:sticky;bottom:0;background:var(--paper);padding-top:14px;border-top:1px solid var(--line2);margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><span class="k">Total</span><span class="serif" id="cartTotal" style="font-size:24px">0 €</span></div><button class="btn gold" style="width:100%;justify-content:center" onclick="checkout()">Passer commande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m9 6 6 6-6 6"/></svg></button><div class="note" style="text-align:center;margin-top:8px">Paiement sécurisé sur lespassionnez.com</div></div></div>
+  <div class="ssheet" id="favsheet"><div class="ssh-top"><div class="h2" style="flex:1;margin:0">Vos favoris</div><button class="ssh-x" onclick="closeFav()">Fermer</button></div><div id="favItems"></div></div>
   <nav class="nav">
     <a id="n-accueil" class="on" onclick="go('accueil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>Accueil</a>
     <a id="n-boutique" onclick="go('boutique')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Boutique</a>
@@ -540,7 +564,7 @@ const META={"secret-amber":{"te":["Rose"],"co":["Jasmin"],"fo":["Ambre","Vanille
 const $=s=>document.querySelector(s);
 function card(p){const off=p.old?`<div class="tag">-${Math.round((1-p.price/p.old)*100)} %</div>`:"";
  return `<div class="pc" onclick="openP(${p.id})"><div class="v">${off}<img src="${p.img}" alt=""><div class="stk"><i></i>En stock</div>
-  <div class="fav" onclick="event.stopPropagation();toast('Ajouté aux favoris')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></div></div>
+  <div class="fav${getFav().indexOf(p.id)>-1?' on':''}" onclick="event.stopPropagation();toggleFav(${p.id},this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></div></div>
   <div class="m"><div class="mn">${p.maison}</div><div class="nm">${p.name}</div><div class="pr"><b>dès ${p.price} €</b><span class="fa">${p.fam}</span></div></div></div>`;}
 function famThumb(f){const ic=FAMICON[f];const inr=ic?`<div class="ph ic"><svg class="pz-fi" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></div>`:`<div class="ph" style="background:linear-gradient(145deg,#8c6a3f,#4a2c12)"></div>`;return `<button class="fam" onclick="setFilter('${f}')">${inr}<div class="nm">${f}</div></button>`;}
 function renderHome(){$("#homeProducts").innerHTML=P.slice(0,6).map(card).join("");$("#homeFamilies").innerHTML=FAMILIES.map(famThumb).join("");}
@@ -548,7 +572,7 @@ let curFilter="Tout",curConc="Tout",curSort="";
 function renderShop(){var fams=["Tout"].concat(FAMILIES);var concs=["Tout","Extrait","Eau de parfum","Eau de toilette"];document.getElementById("filterChips").innerHTML=fams.map(function(f){return '<button class="chip '+(f===curFilter?"on":"")+'" onclick="setFilter(\''+f+'\')">'+f+'</button>';}).join("");document.getElementById("filterChips2").innerHTML=concs.map(function(c){return '<button class="chip sm '+(c===curConc?"on":"")+'" onclick="setConc(\''+c+'\')">'+(c==="Tout"?"Toutes concentrations":c)+'</button>';}).join("")+'<button class="chip sm" onclick="toggleSort()">Prix '+(curSort==="asc"?"↑":(curSort==="desc"?"↓":"·"))+'</button>';var list=P.slice();if(curFilter!=="Tout")list=list.filter(function(p){return p.fam===curFilter;});if(curConc!=="Tout")list=list.filter(function(p){return p.conc===curConc;});if(curSort==="asc")list.sort(function(a,b){return a.price-b.price;});else if(curSort==="desc")list.sort(function(a,b){return b.price-a.price;});document.getElementById("shopCount").textContent=list.length+" parfums";document.getElementById("shopGrid").innerHTML=list.map(card).join("");}
 function setFilter(f){curFilter=f;renderShop();go('boutique');$("#scroll").scrollTop=0;}
 let curP=null,curFmt=0;
-function openP(id){const p=P.find(x=>x.id===id);curP=p;curFmt=0;if(window.closeSearch)closeSearch();
+function openP(id){const p=P.find(x=>x.id===id);curP=p;curFmt=0;if(window.closeSearch)closeSearch();if(window.closeFav)closeFav();if(window.closeCart)closeCart();
  $("#pv-img").src=p.img;$("#pv-maison").textContent=p.maison;$("#pv-name").textContent=p.name;
  $("#pv-conc").textContent=p.conc;$("#pv-fam").textContent=p.fam;$("#pv-genre").textContent=p.genre;
  $("#pv-perf").textContent=p.perf;$("#pv-av").textContent=p.perf.split(" ").map(w=>w[0]).join("").slice(0,2);var _pf=document.querySelector(".perf");if(_pf){_pf.style.cursor="pointer";_pf.onclick=function(){setMaison(p.perf||p.maison);};}
@@ -566,16 +590,19 @@ function updPrice(){var p=curP;var v=(p.vars&&p.vars[curFmt])?p.vars[curFmt]:{pr
 function renderJournal(){$("#journalList").innerHTML=JOURNAL.map(a=>`<div class="art"><div class="im"><img src="${IMGS[a.img]}" alt=""></div><div class="k">${a.k}</div><h3>${a.t}</h3><p>${a.p}</p></div>`).join("");}
 function renderMaisons(){var ms=MAISONS.filter(Boolean).slice().sort(function(a,b){return a.localeCompare(b,"fr");});var letters=[];ms.forEach(function(m){var l=m[0].toUpperCase();if(letters.indexOf(l)<0)letters.push(l);});document.getElementById("noteChips").innerHTML=letters.map(function(l){return '<button class="chip sm" onclick="document.getElementById(\'ml-'+l+'\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+l+'</button>';}).join("");var html="";letters.forEach(function(l){html+='<div class="malpha" id="ml-'+l+'">'+l+'</div>';ms.filter(function(m){return m[0].toUpperCase()===l;}).forEach(function(m){var n=P.filter(function(p){return p.maison===m;}).length;html+='<button class="mh" onclick="setMaison('+JSON.stringify(m).replace(/"/g,"&quot;")+')"><div><div class="n">'+m+'</div><div class="mm">'+n+' parfum'+(n>1?"s":"")+'</div></div><svg viewBox="0 0 24 24" fill="none" stroke="#9A7B46" width="16"><path d="m9 6 6 6-6 6"/></svg></button>';});});document.getElementById("maisonsGrid").innerHTML=html;}
 function setMaison(m){curFilter="Tout";go('boutique');$("#shopCount").textContent=P.filter(p=>p.maison===m).length+" parfums";$("#shopGrid").innerHTML=P.filter(p=>p.maison===m).map(card).join("")||'<div class="note">Catalogue synchronisé depuis la boutique.</div>';toast(m);}
-let cofSel=new Set();
-function renderCoffret(){document.getElementById("cofList").innerHTML='<div class="cofgrid">'+P.map(function(p){return '<button class="cofc '+(cofSel.has(p.id)?"on":"")+'" id="cof-'+p.id+'" onclick="cofPick('+p.id+')"><div class="v"><img src="'+p.img+'" alt=""><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="m5 12 5 5 9-10"/></svg></span></div><div class="nm">'+p.name+'</div><div class="mn">'+p.maison+'</div></button>';}).join("")+'</div>';upCof();}
-function cofPick(id){if(cofSel.has(id))cofSel.delete(id);else{if(cofSel.size>=5){toast("5 échantillons maximum");return;}cofSel.add(id);}$("#cof-"+id).classList.toggle('on',cofSel.has(id));upCof();}
-function upCof(){var n=cofSel.size;document.getElementById("cofCount").textContent=n+" / 5 choisis";var sl=document.getElementById("cofSlots");if(sl)sl.innerHTML=[0,1,2,3,4].map(function(i){return '<i class="'+(i<n?"f":"")+'">'+(i<n?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" width="14"><path d="m5 12 5 5 9-10"/></svg>':(i+1))+'</i>';}).join("");}
+let cofSel=new Set(),cofSize=5,cofMaison="Toutes";
+function renderCoffret(){$("#cofSize").innerHTML=[5,10].map(function(s){return '<button class="chip sm '+(s===cofSize?"on":"")+'" onclick="setCofSize('+s+')">Coffret de '+s+'</button>';}).join("");var ms=["Toutes"].concat(MAISONS.filter(Boolean).slice().sort(function(a,b){return a.localeCompare(b,"fr");}));$("#cofMaisons").innerHTML=ms.map(function(m){return '<button class="chip '+(m===cofMaison?"on":"")+'" onclick="setCofMaison('+JSON.stringify(m).replace(/"/g,"&quot;")+')">'+m+'</button>';}).join("");var list=cofMaison==="Toutes"?P:P.filter(function(p){return p.maison===cofMaison;});$("#cofList").innerHTML='<div class="cofgrid">'+list.map(function(p){return '<button class="cofc '+(cofSel.has(p.id)?"on":"")+'" id="cof-'+p.id+'" onclick="cofPick('+p.id+')"><div class="v"><img src="'+p.img+'"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="m5 12 5 5 9-10"/></svg></span></div><div class="nm">'+p.name+'</div><div class="mn">'+p.maison+'</div></button>';}).join("")+'</div>';upCof();}
+function setCofSize(s){cofSize=s;if(cofSel.size>s){cofSel=new Set(Array.from(cofSel).slice(0,s));}renderCoffret();}
+function setCofMaison(m){cofMaison=m;renderCoffret();}
+function cofPick(id){if(cofSel.has(id))cofSel.delete(id);else{if(cofSel.size>=cofSize){toast(cofSize+" échantillons maximum");return;}cofSel.add(id);}var el=document.getElementById("cof-"+id);if(el)el.classList.toggle("on",cofSel.has(id));upCof();}
+function upCof(){var n=cofSel.size;$("#cofCount").textContent=n+" / "+cofSize;var pr=$("#cofPrice");if(pr)pr.textContent=(cofSize===5?30:55)+" €";var sl=$("#cofSlots");if(sl){var hh="";for(var i=0;i<cofSize;i++){hh+='<i class="'+(i<n?"f":"")+'">'+(i<n?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" width="13"><path d="m5 12 5 5 9-10"/></svg>':(i+1))+'</i>';}sl.innerHTML=hh;}}
+function validCof(){if(cofSel.size<cofSize){toast("Choisissez "+cofSize+" échantillons");return;}var names=Array.from(cofSel).map(function(id){var p=P.find(function(x){return x.id===id;});return p?p.name:"";});try{localStorage.setItem("pz_coffret",JSON.stringify({size:cofSize,refs:names}));}catch(_){}toast("Coffret de "+cofSize+" réservé — à retirer en boutique");}
 const REWARDS=[[3,"Échantillon découverte","done","M4 7h16M4 12h16M4 17h10"],[6,"Musc signature","done","M12 2a5 5 0 0 1 5 5c0 4-5 10-5 10S7 11 7 7a5 5 0 0 1 5-5Z"],[9,"Bougie parfumée","cur","M9 4h6v4H9zM10 8h4v12h-4z"],[12,"Coffret découverte","lock","M4 9h16v11H4zM4 9l2-4h12l2 4"],[15,"Flacon 30 ml offert","lock","M9 2h6v3l2 3v12H7V8l2-3z"]];
 function renderLadder(){$("#ladder").innerHTML=REWARDS.map(r=>{const st=r[2];const cls=st==="done"?"done":st==="cur"?"cur":"lock";
  const badge=st==="done"?`<span class="cnt">Débloqué ✓</span>`:st==="cur"?`<span class="cnt">Encore 1 tampon</span>`:`<span class="cnt">${r[0]} tampons</span>`;
  const node=st==="done"?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" width="14"><path d="m5 12 5 5 9-10"/></svg>`:r[0];
  return `<div class="lad ${cls}"><div class="node">${node}</div><div class="rw"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="${r[3]}"/></svg></div><div style="flex:1"><div class="t">${r[1]}</div><div class="s">${r[0]} tampons · à retirer en boutique</div></div>${badge}</div></div>`;}).join("");}
-function renderAcct(){const rows=[["Installer la carte","Ajouter à l’écran d’accueil — sans magasin","M12 3v12m0 0l-4-4m4 4 4-4M5 21h14","toast('Menu du navigateur → Ajouter à l’écran')"],["Commandes","Suivi de colis en temps réel","M4 7h16v13H4zM4 11h16","go('suivi')"],["Favoris","Vos parfums enregistrés","M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z","toast('Favoris')"],["Réservations","RDV conseil & essayage en boutique","M4 5h16v15H4zM8 3v4M16 3v4M4 9h16","toast('Réservations')"],["Cartes cadeaux","Offrir un parfum","M4 9h16v11H4zM4 9l2-4h12l2 4M12 5v15","toast('Cartes cadeaux')"],["Parrainage","+50 points par ami invité","M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20c1-3 3-4 6-4M15 11l2 2 4-4","toast('Parrainage')"],["Langue","Français · English · العربية","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18","toast('Multilingue')"],["Notifications","Retour en stock · nouveautés","M6 8a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7M10 21h4","toast('Notifications')"]];
+function renderAcct(){var rows=[["Installer la carte","Ajouter à l’écran d’accueil — sans magasin","M12 3v12m0 0l-4-4m4 4 4-4M5 21h14","toast('Menu du navigateur → Ajouter à l’écran')"],["Mes commandes","Suivi sur lespassionnez.com","M4 7h16v13H4zM4 11h16","window.open('https://lespassionnez.com/account','_blank')"],["Favoris","Vos parfums enregistrés","M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z","openFav()"],["Carte cadeau","Offrir dès 25 €","M4 9h16v11H4zM4 9l2-4h12l2 4M12 5v15","window.open('https://lespassionnez.com/products/carte-cadeau','_blank')"],["Parrainage","+50 points par ami invité","M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20c1-3 3-4 6-4M15 11l2 2 4-4","shareRef()"]];
  $("#acctList").innerHTML=rows.map(r=>`<button class="lrow" onclick="${r[3]}"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="${r[2]}"/></svg></div><div class="tx"><div class="t">${r[0]}</div><div class="s">${r[1]}</div></div><div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m9 6 6 6-6 6"/></svg></div></button>`).join("");}
 function renderTimeline(){const T=[["Confirmée","Aujourd'hui · 10h02","done"],["En préparation","Aujourd'hui · 14h20","done"],["Prête à retirer","Votre commande vous attend en boutique","cur","EN COURS"],["Retirée","En attente de votre passage","lock"]];
  $("#timeline").innerHTML=T.map(t=>`<div class="tli ${t[2]}"><div class="nd">${t[2]==="done"?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff"><path d="m5 12 5 5 9-10"/></svg>':''}</div><div class="tx"><div class="t">${t[0]}</div><div class="s">${t[1]}</div></div>${t[3]?`<span class="tg">${t[3]}</span>`:''}</div>`).join("");}
@@ -607,9 +634,9 @@ function boot(){initCar();bindScroll();renderHome();renderShop();renderJournal()
 }
 async function loadLive(){
  try{
-  const r=await fetch("https://lespassionnez.com/products.json?limit=250");
-  const j=await r.json();
-  const prods=(j.products||[]).filter(p=>p.product_type==="Parfum"&&p.images&&p.images.length);
+  var all=[],pg=1;while(pg<=8){var rr=await fetch("https://lespassionnez.com/products.json?limit=250&page="+pg);var jj=await rr.json();var pp=jj.products||[];if(!pp.length)break;all=all.concat(pp);if(pp.length<250)break;pg++;}
+  
+  const prods=all.filter(p=>p.product_type==="Parfum"&&p.images&&p.images.length);
   P=prods.map((p,i)=>{
    const tags=(Array.isArray(p.tags)?p.tags:String(p.tags||"").split(",")).map(x=>x.trim()).filter(Boolean);
    const fam=famOf(tags);
@@ -643,6 +670,12 @@ function bindScroll(){var sc=document.getElementById("scroll");if(!sc||sc._b)ret
 function swapImg(u,el){document.getElementById("pv-img").src=u;document.querySelectorAll("#pv-thumbs img").forEach(function(x){x.classList.remove("on");});el.classList.add("on");}
 function renderThumbs(p){var th=document.getElementById("pv-thumbs");if(!th)return;if(p.imgs&&p.imgs.length>1){th.style.display="flex";th.innerHTML=p.imgs.slice(0,8).map(function(u,i){return '<img src="'+u+'" class="'+(i===0?"on":"")+'" onclick="swapImg(\''+u+'\',this)">';}).join("");}else{th.style.display="none";th.innerHTML="";}}
 function alertStock(){var e=prompt("Votre e-mail pour être prévenu du retour en stock :");if(e&&/.+@.+\..+/.test(e)){try{var k=JSON.parse(localStorage.getItem("pz_alerts")||"[]");k.push({p:curP?curP.name:"",e:e});localStorage.setItem("pz_alerts",JSON.stringify(k));}catch(_){}toast("C’est noté — on vous écrit à "+e);}else if(e){toast("E-mail invalide");}}
+function getFav(){try{return JSON.parse(localStorage.getItem("pz_fav")||"[]");}catch(_){return [];}}
+function toggleFav(id,el){var f=getFav();var i=f.indexOf(id);if(i>-1){f.splice(i,1);if(el)el.classList.remove("on");}else{f.push(id);if(el)el.classList.add("on");}try{localStorage.setItem("pz_fav",JSON.stringify(f));}catch(_){}toast(i>-1?"Retiré des favoris":"Ajouté aux favoris");}
+function openFav(){var f=getFav();var items=P.filter(function(p){return f.indexOf(p.id)>-1;});document.getElementById("favItems").innerHTML=items.length?'<div class="grid">'+items.map(card).join("")+'</div>':'<div class="note">Aucun favori. Touchez le cœur sur un parfum.</div>';document.getElementById("favsheet").classList.add("on");}
+function closeFav(){var s=document.getElementById("favsheet");if(s)s.classList.remove("on");}
+function shareRef(){var t="Découvrez Les Passionnez — parfums de niche à Aix-en-Provence : https://lespassionnez.com";if(navigator.clipboard)navigator.clipboard.writeText(t);toast("Lien de parrainage copié");}
+function shareP(){if(navigator.clipboard)navigator.clipboard.writeText(location.href);toast("Lien copié");}
 loadLive();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
