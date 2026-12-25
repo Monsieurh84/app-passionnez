@@ -310,7 +310,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .pz-mo__reperes text{fill:#7A5230;font-family:var(--serif);font-size:18px}
 .pz-mo__ombre{fill:rgba(58,42,30,.13)}
 .chip.sm{font-size:11px;padding:6px 11px}
-.chiprow2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;width:100%}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 8px}
 .ssheet{position:absolute;inset:0;background:var(--paper);z-index:85;transform:translateY(-100%);transition:transform .26s cubic-bezier(.3,.85,.3,1);padding:16px 18px 40px;overflow-y:auto}
 .ssheet.on{transform:none}
 .ssh-top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
@@ -376,6 +376,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <div class="pad" style="padding-bottom:4px"><div class="k">La boutique</div><div class="h1">Nos parfums</div></div>
       <div class="countbar"><div class="n" id="shopCount">— parfums</div><div class="st"><i></i>En stock</div></div>
       <div class="chips" id="filterChips"></div>
+      <div class="chips2" id="filterChips2"></div>
       <div class="grid" id="shopGrid"></div>
     </section>
 
@@ -522,7 +523,7 @@ function card(p){const off=p.old?`<div class="tag">-${Math.round((1-p.price/p.ol
 function famThumb(f){const ic=FAMICON[f];const inr=ic?`<div class="ph ic"><svg class="pz-fi" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></div>`:`<div class="ph" style="background:linear-gradient(145deg,#8c6a3f,#4a2c12)"></div>`;return `<button class="fam" onclick="setFilter('${f}')">${inr}<div class="nm">${f}</div></button>`;}
 function renderHome(){$("#homeProducts").innerHTML=P.slice(0,6).map(card).join("");$("#homeFamilies").innerHTML=FAMILIES.map(famThumb).join("");}
 let curFilter="Tout",curConc="Tout",curSort="";
-function renderShop(){var fams=["Tout"].concat(FAMILIES);var concs=["Tout","Extrait","Eau de parfum","Eau de toilette"];document.getElementById("filterChips").innerHTML=fams.map(function(f){return '<button class="chip '+(f===curFilter?"on":"")+'" onclick="setFilter(\''+f+'\')">'+f+'</button>';}).join("")+'<div class="chiprow2">'+concs.map(function(c){return '<button class="chip sm '+(c===curConc?"on":"")+'" onclick="setConc(\''+c+'\')">'+(c==="Tout"?"Toutes concentrations":c)+'</button>';}).join("")+'<button class="chip sm" onclick="toggleSort()">Prix '+(curSort==="asc"?"↑":(curSort==="desc"?"↓":"·"))+'</button></div>';var list=P.slice();if(curFilter!=="Tout")list=list.filter(function(p){return p.fam===curFilter;});if(curConc!=="Tout")list=list.filter(function(p){return p.conc===curConc;});if(curSort==="asc")list.sort(function(a,b){return a.price-b.price;});else if(curSort==="desc")list.sort(function(a,b){return b.price-a.price;});document.getElementById("shopCount").textContent=list.length+" parfums";document.getElementById("shopGrid").innerHTML=list.map(card).join("");}
+function renderShop(){var fams=["Tout"].concat(FAMILIES);var concs=["Tout","Extrait","Eau de parfum","Eau de toilette"];document.getElementById("filterChips").innerHTML=fams.map(function(f){return '<button class="chip '+(f===curFilter?"on":"")+'" onclick="setFilter(\''+f+'\')">'+f+'</button>';}).join("");document.getElementById("filterChips2").innerHTML=concs.map(function(c){return '<button class="chip sm '+(c===curConc?"on":"")+'" onclick="setConc(\''+c+'\')">'+(c==="Tout"?"Toutes concentrations":c)+'</button>';}).join("")+'<button class="chip sm" onclick="toggleSort()">Prix '+(curSort==="asc"?"↑":(curSort==="desc"?"↓":"·"))+'</button>';var list=P.slice();if(curFilter!=="Tout")list=list.filter(function(p){return p.fam===curFilter;});if(curConc!=="Tout")list=list.filter(function(p){return p.conc===curConc;});if(curSort==="asc")list.sort(function(a,b){return a.price-b.price;});else if(curSort==="desc")list.sort(function(a,b){return b.price-a.price;});document.getElementById("shopCount").textContent=list.length+" parfums";document.getElementById("shopGrid").innerHTML=list.map(card).join("");}
 function setFilter(f){curFilter=f;renderShop();go('boutique');$("#scroll").scrollTop=0;}
 let curP=null,curFmt=0;
 function openP(id){const p=P.find(x=>x.id===id);curP=p;curFmt=0;if(window.closeSearch)closeSearch();
