@@ -398,6 +398,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .modal .mt{font-family:var(--serif);font-size:22px}
 .modal .ms{font-size:13px;color:var(--sub);line-height:1.5;margin-top:8px}
 .modal .mcancel{background:none;border:none;color:var(--sub);font-size:12.5px;margin-top:12px;cursor:pointer}
+.pv .pvfav{right:68px}
+.pv .pvfav.on svg{fill:var(--gold);stroke:var(--gold)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F7F1E7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Les Passionnez"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
@@ -440,6 +442,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
     <section class="view" id="v-produit">
       <div class="pv"><button class="back" onclick="go('boutique')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="sh pvfav" id="pvFav" onclick="toggleFavP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></button>
         <button class="sh" onclick="shareP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6h14v-6"/></svg></button>
         <img id="pv-img" src="" alt=""><div class="tag" id="pv-tag">OFFRE SPÉCIALE</div></div>
       <div class="pthumbs" id="pv-thumbs" style="display:none"></div>
@@ -591,7 +594,7 @@ function renderShop(){var fams=["Tout"].concat(FAMILIES);var concs=["Tout","Extr
 function setFilter(f){curFilter=f;renderShop();go('boutique');$("#scroll").scrollTop=0;}
 let curP=null,curFmt=0;
 function openP(id){const p=P.find(x=>x.id===id);curP=p;curFmt=0;if(window.closeSearch)closeSearch();if(window.closeFav)closeFav();if(window.closeCart)closeCart();
- $("#pv-img").src=p.img;$("#pv-maison").textContent=p.maison;$("#pv-name").textContent=p.name;
+ $("#pv-img").src=p.img;$("#pv-maison").textContent=p.maison;var _fb=document.getElementById("pvFav");if(_fb)_fb.classList.toggle("on",getFav().indexOf(p.id)>-1);$("#pv-name").textContent=p.name;
  $("#pv-conc").textContent=p.conc;$("#pv-fam").textContent=p.fam;$("#pv-genre").textContent=p.genre;
  $("#pv-perf").textContent=p.perf;$("#pv-av").textContent=p.perf.split(" ").map(w=>w[0]).join("").slice(0,2);var _pf=document.querySelector(".perf");if(_pf){_pf.style.cursor="pointer";_pf.onclick=function(){setMaison(p.perf||p.maison);};}
  $("#pv-sil-l").textContent=p.sil;$("#pv-sil").style.width=p.silp+"%";$("#pv-ten").style.width=p.tenp+"%";
@@ -701,6 +704,7 @@ function upCof(){var n=cofSel.size;$("#cofCount").textContent=n+" / "+cofSize;va
 function validCof(){if(cofSel.size<cofSize){toast("Choisissez "+cofSize+" échantillons");return;}var refs=Array.from(cofSel).map(function(id){var p=P.find(function(x){return x.id===id;});return p?{name:p.name,maison:p.maison,img:p.img}:null;}).filter(Boolean);CART.push({coffret:true,q:1,name:"Coffret découverte · "+cofSize+" échantillons",maison:"À composer",fmt:cofSize+" × 2 ml",price:(cofSize===5?30:55),img:(refs[0]||{}).img||"",refs:refs});cartCount();cofSel=new Set();renderCoffret();toast("Coffret ajouté au panier");}
 function renderCart(){var g=document.getElementById("cartItems");var tot=CART.reduce(function(s,c){return s+c.price*c.q;},0);if(!CART.length){g.innerHTML='<div class="note">Votre panier est vide.</div>';document.getElementById("cartFoot").style.display="none";return;}document.getElementById("cartFoot").style.display="block";g.innerHTML=CART.map(function(c,i){if(c.coffret){var cont=c.refs.map(function(r){return r.name;}).join(" · ");return '<div class="citem"><div class="v" style="display:grid;place-items:center;font-size:18px">✦</div><div style="flex:1"><div class="mn">COFFRET</div><div class="t">'+c.name+'</div><div class="s" style="line-height:1.35">'+cont+'</div></div><div class="qty"><button onclick="cartQty('+i+',-1)">−</button><span>'+c.q+'</span><button onclick="cartQty('+i+',1)">+</button></div></div>';}return '<div class="citem"><div class="v"><img src="'+c.img+'"></div><div style="flex:1"><div class="mn">'+c.maison+'</div><div class="t">'+c.name+'</div><div class="s">'+c.fmt+' · '+c.price+' €</div></div><div class="qty"><button onclick="cartQty('+i+',-1)">−</button><span>'+c.q+'</span><button onclick="cartQty('+i+',1)">+</button></div></div>';}).join("");document.getElementById("cartTotal").textContent=tot.toFixed(0)+" €";}
 function checkout(){if(!CART.length){toast("Panier vide");return;}var lines=CART.filter(function(c){return c.id;}).map(function(c){return c.id+":"+c.q;});var note="";CART.filter(function(c){return c.coffret;}).forEach(function(c){note+="Coffret "+c.refs.length+" : "+c.refs.map(function(r){return r.name;}).join(", ")+"  ";});var url;if(lines.length){url="https://lespassionnez.com/cart/"+lines.join(",");if(note)url+="?note="+encodeURIComponent(note);}else{url="https://lespassionnez.com/collections/coffrets-a-composer";}window.open(url,"_blank");}
+function toggleFavP(){if(!curP)return;toggleFav(curP.id,null);var _fb=document.getElementById("pvFav");if(_fb)_fb.classList.toggle("on",getFav().indexOf(curP.id)>-1);}
 loadLive();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
