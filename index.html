@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .nav a svg{width:22px;height:22px;stroke-width:1.5}
 .nav a.on{color:var(--ink)}
 .nav a.spacer{pointer-events:none}
-.center{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:radial-gradient(130% 130% at 32% 24%,#2d271e,#141210);border:4px solid var(--paper);display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.45);z-index:60;overflow:hidden;background:var(--paper)}.center .cemb{display:block;width:100%;height:100%;background-image:url('https://lespassionnez.com/cdn/shop/files/les_passionez_logo_marron_xcligne.png?v=1789585366&width=196&height=268&crop=left');background-repeat:no-repeat;background-size:auto 60%;background-position:center;box-shadow:inset 0 0 0 1px rgba(140,106,63,.26)}
+.center{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:radial-gradient(130% 130% at 32% 24%,#2d271e,#141210);border:4px solid var(--paper);display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.45);z-index:60;overflow:hidden;background:var(--paper)}.center .cemb{display:block;width:100%;height:100%;background-image:url('https://lespassionnez.com/cdn/shop/files/les_passionez_logo_marron_xcligne.png?v=1789585366&width=196&height=268&crop=left');background-repeat:no-repeat;background-size:auto 60%;background-position:center}
 .center .mono{color:var(--goldlt);font-size:19px}
 .center:active{transform:translateX(-50%) scale(.93)}
 /* sheet */
@@ -364,7 +364,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .nav a.on{color:var(--gold)}
 .nav a svg{width:22px!important;height:22px!important;stroke-width:1.6;margin-bottom:3px}
 .center{box-shadow:0 12px 26px -8px rgba(0,0,0,.55),0 0 0 1px rgba(140,106,63,.22)}
-.center .cemb{background-size:auto 72%}
+.center .cemb{background-size:auto 56%}
 /* mouillette top+big, notes compact */
 .moui{display:block}
 .moui-viz{margin-bottom:4px}
@@ -380,6 +380,24 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .fav.on svg{fill:var(--gold);stroke:var(--gold)}
 .cofslots{flex-wrap:wrap}
 .cofslots i{width:28px;height:28px;font-size:11px}
+/* nav vanora */
+.nav{padding-top:4px}
+.nav a{border-radius:14px;margin:6px 3px;padding:7px 2px 5px;transition:background .2s,color .2s}
+.nav a.on{background:rgba(140,106,63,.11)}
+.nav a.on svg{transform:translateY(-1px)}
+/* coffret sticky */
+.cofstick{position:sticky;top:0;z-index:6;background:var(--paper);box-shadow:0 8px 14px -10px rgba(0,0,0,.22);padding-bottom:8px}
+.cofslots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:4px 18px 2px}
+.cofslots i{width:40px;height:48px;border-radius:10px;border:1.5px dashed var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--sub);overflow:hidden;background:var(--paper)}
+.cofslots i.f{border-style:solid;border-color:var(--gold);background:#fff;cursor:pointer}
+.cofslots i.f img{width:100%;height:100%;object-fit:contain;padding:3px}
+/* alert modal */
+.modal{position:absolute;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:26px;background:rgba(20,16,12,.46)}
+.modal.on{display:flex}
+.modal .mbox{background:var(--paper);border-radius:22px;padding:24px 22px 18px;width:100%;max-width:330px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);text-align:center}
+.modal .mt{font-family:var(--serif);font-size:22px}
+.modal .ms{font-size:13px;color:var(--sub);line-height:1.5;margin-top:8px}
+.modal .mcancel{background:none;border:none;color:var(--sub);font-size:12.5px;margin-top:12px;cursor:pointer}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F7F1E7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Les Passionnez"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
@@ -459,10 +477,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     <section class="view" id="v-coffret">
       <div class="pad" style="padding-bottom:6px"><div class="k">Coffret découverte</div><div class="h1">Composez le vôtre</div></div>
       <div class="cof"><div><div class="kk" style="font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--goldlt);text-transform:uppercase">Coffret découverte · échantillons</div><div class="big">Votre sélection,<br>votre découverte.</div></div></div>
-      <div class="chips2" id="cofSize" style="padding:14px 22px 2px"></div>
-      <div class="chips" id="cofMaisons"></div>
+      <div class="cofstick"><div class="chips2" id="cofSize" style="padding:12px 22px 2px"></div><div class="cofslots" id="cofSlots"></div></div>
+      <div class="chips" id="cofMaisons" style="padding-top:10px"></div>
       <div class="pad" style="padding-top:8px"><div class="sub">Choisissez vos échantillons — le montant est déduit de votre premier grand format acheté.</div></div>
-      <div class="cofslots" id="cofSlots"></div>
       <div class="pad" style="padding-top:0" id="cofList"></div><div style="height:20px"></div>
       <div class="cofbar"><div class="pz"><span id="cofCount">0 / 5</span> · <b id="cofPrice">30 €</b></div>
         <button class="btn gold" onclick="validCof()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5v14"/></svg>Ajouter</button></div>
@@ -509,6 +526,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   <div class="ssheet" id="ssheet"><div class="ssh-top"><input id="sInput" class="field" placeholder="Parfum, maison, famille, note…" oninput="runSearch()"><button class="ssh-x" onclick="closeSearch()">Fermer</button></div><div id="sRes"></div></div>
   <div class="ssheet" id="cartsheet"><div class="ssh-top"><div class="h2" style="flex:1;margin:0">Votre panier</div><button class="ssh-x" onclick="closeCart()">Fermer</button></div><div id="cartItems"></div><div id="cartFoot" style="display:none;position:sticky;bottom:0;background:var(--paper);padding-top:14px;border-top:1px solid var(--line2);margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><span class="k">Total</span><span class="serif" id="cartTotal" style="font-size:24px">0 €</span></div><button class="btn gold" style="width:100%;justify-content:center" onclick="checkout()">Passer commande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m9 6 6 6-6 6"/></svg></button><div class="note" style="text-align:center;margin-top:8px">Paiement sécurisé sur lespassionnez.com</div></div></div>
   <div class="ssheet" id="favsheet"><div class="ssh-top"><div class="h2" style="flex:1;margin:0">Vos favoris</div><button class="ssh-x" onclick="closeFav()">Fermer</button></div><div id="favItems"></div></div>
+  <div class="modal" id="alertModal"><div class="mbox"><div class="mt">Alerte retour en stock</div><div class="ms">Laissez votre e-mail — on vous prévient dès que ce parfum revient, et en cas de baisse de prix.</div><input id="alertEmail" class="field" type="email" placeholder="votre@email.com" style="margin:14px 0 10px"><button class="btn gold" style="width:100%;justify-content:center" onclick="submitAlert()">Me prévenir</button><button class="mcancel" onclick="closeAlert()">Annuler</button></div></div>
   <nav class="nav">
     <a id="n-accueil" class="on" onclick="go('accueil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>Accueil</a>
     <a id="n-boutique" onclick="go('boutique')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Boutique</a>
@@ -676,6 +694,13 @@ function openFav(){var f=getFav();var items=P.filter(function(p){return f.indexO
 function closeFav(){var s=document.getElementById("favsheet");if(s)s.classList.remove("on");}
 function shareRef(){var t="Découvrez Les Passionnez — parfums de niche à Aix-en-Provence : https://lespassionnez.com";if(navigator.clipboard)navigator.clipboard.writeText(t);toast("Lien de parrainage copié");}
 function shareP(){if(navigator.clipboard)navigator.clipboard.writeText(location.href);toast("Lien copié");}
+function alertStock(){var m=document.getElementById("alertModal");if(m){var i=document.getElementById("alertEmail");if(i)i.value="";m.classList.add("on");setTimeout(function(){if(i)i.focus();},60);}}
+function closeAlert(){var m=document.getElementById("alertModal");if(m)m.classList.remove("on");}
+function submitAlert(){var e=(document.getElementById("alertEmail").value||"").trim();if(!/.+@.+\..+/.test(e)){toast("E-mail invalide");return;}try{var k=JSON.parse(localStorage.getItem("pz_alerts")||"[]");k.push({p:curP?curP.name:"",e:e});localStorage.setItem("pz_alerts",JSON.stringify(k));}catch(_){}closeAlert();toast("C’est noté — on vous prévient par mail");}
+function upCof(){var n=cofSel.size;$("#cofCount").textContent=n+" / "+cofSize;var pr=$("#cofPrice");if(pr)pr.textContent=(cofSize===5?30:55)+" €";var sl=$("#cofSlots");if(sl){var ch=Array.from(cofSel);var hh="";for(var i=0;i<cofSize;i++){if(i<n){var p=P.find(function(x){return x.id===ch[i];});hh+='<i class="f" onclick="cofPick('+ch[i]+')" title="Retirer"><img src="'+(p?p.img:"")+'"></i>';}else{hh+='<i>'+(i+1)+'</i>';}}sl.innerHTML=hh;}}
+function validCof(){if(cofSel.size<cofSize){toast("Choisissez "+cofSize+" échantillons");return;}var refs=Array.from(cofSel).map(function(id){var p=P.find(function(x){return x.id===id;});return p?{name:p.name,maison:p.maison,img:p.img}:null;}).filter(Boolean);CART.push({coffret:true,q:1,name:"Coffret découverte · "+cofSize+" échantillons",maison:"À composer",fmt:cofSize+" × 2 ml",price:(cofSize===5?30:55),img:(refs[0]||{}).img||"",refs:refs});cartCount();cofSel=new Set();renderCoffret();toast("Coffret ajouté au panier");}
+function renderCart(){var g=document.getElementById("cartItems");var tot=CART.reduce(function(s,c){return s+c.price*c.q;},0);if(!CART.length){g.innerHTML='<div class="note">Votre panier est vide.</div>';document.getElementById("cartFoot").style.display="none";return;}document.getElementById("cartFoot").style.display="block";g.innerHTML=CART.map(function(c,i){if(c.coffret){var cont=c.refs.map(function(r){return r.name;}).join(" · ");return '<div class="citem"><div class="v" style="display:grid;place-items:center;font-size:18px">✦</div><div style="flex:1"><div class="mn">COFFRET</div><div class="t">'+c.name+'</div><div class="s" style="line-height:1.35">'+cont+'</div></div><div class="qty"><button onclick="cartQty('+i+',-1)">−</button><span>'+c.q+'</span><button onclick="cartQty('+i+',1)">+</button></div></div>';}return '<div class="citem"><div class="v"><img src="'+c.img+'"></div><div style="flex:1"><div class="mn">'+c.maison+'</div><div class="t">'+c.name+'</div><div class="s">'+c.fmt+' · '+c.price+' €</div></div><div class="qty"><button onclick="cartQty('+i+',-1)">−</button><span>'+c.q+'</span><button onclick="cartQty('+i+',1)">+</button></div></div>';}).join("");document.getElementById("cartTotal").textContent=tot.toFixed(0)+" €";}
+function checkout(){if(!CART.length){toast("Panier vide");return;}var lines=CART.filter(function(c){return c.id;}).map(function(c){return c.id+":"+c.q;});var note="";CART.filter(function(c){return c.coffret;}).forEach(function(c){note+="Coffret "+c.refs.length+" : "+c.refs.map(function(r){return r.name;}).join(", ")+"  ";});var url;if(lines.length){url="https://lespassionnez.com/cart/"+lines.join(",");if(note)url+="?note="+encodeURIComponent(note);}else{url="https://lespassionnez.com/collections/coffrets-a-composer";}window.open(url,"_blank");}
 loadLive();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
