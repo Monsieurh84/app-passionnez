@@ -158,8 +158,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* sheet */
 .scrim{position:absolute;inset:0;background:rgba(15,13,11,.5);z-index:70;opacity:0;pointer-events:none;transition:.24s}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:28px 28px 0 0;z-index:80;transform:translateY(102%);transition:transform .3s cubic-bezier(.3,.85,.3,1);max-height:86%;overflow-y:auto;padding:12px 22px 32px;box-shadow:0 -20px 50px -20px rgba(0,0,0,.4)}
-.sheet.on{transform:translateY(0)}
+.sheet{position:absolute;left:0;right:0;bottom:0;visibility:hidden;pointer-events:none;background:var(--paper);border-radius:28px 28px 0 0;z-index:80;transform:translateY(102%);transition:transform .3s cubic-bezier(.3,.85,.3,1);max-height:86%;overflow-y:auto;padding:12px 22px 32px;box-shadow:0 -20px 50px -20px rgba(0,0,0,.4)}
+.sheet.on{transform:translateY(0);visibility:visible;pointer-events:auto}
 .grab{width:38px;height:4px;border-radius:3px;background:#D4CBBB;margin:8px auto 16px}
 .menugrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
 .mi{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:11px;min-height:96px;justify-content:space-between;box-shadow:var(--sh-sm)}
