@@ -21,7 +21,7 @@ body{font-family:var(--sans);background:#D7D1C6;color:var(--ink);overscroll-beha
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .scroll{position:absolute;top:92px;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:96px}
-.annbar{position:absolute;top:62px;left:0;right:0;height:28px;z-index:39;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.annbar{position:absolute;top:62px;left:0;right:0;height:28px;z-index:39;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:flex-start;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 .fam .ph img{width:100%;height:100%;object-fit:cover}
 .view{display:none}.view.on{display:block;animation:fade .32s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -113,7 +113,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .pv .back{left:18px}.pv .sh{right:18px}
 .pv .back svg,.pv .sh svg{width:19px;height:19px;stroke-width:1.5}
 .pv .tag{position:absolute;left:18px;bottom:18px;background:var(--gold);color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.05em;padding:6px 12px;border-radius:20px}
-.pbody{padding:0}
+.pbody{padding:24px 22px 10px}
 .fmt{display:flex;gap:10px;margin:6px 0 18px}
 .fmt button{flex:1;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--card);text-align:center;transition:.15s}
 .fmt button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -340,7 +340,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .bcar-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
 .bcar-dots i.on{background:#fff}
 .center{transition:transform .32s cubic-bezier(.3,.8,.3,1)}
-.center.down{transform:translateX(-50%) scale(.5)}
+.center.down{transform:translateX(-50%)}
 .pthumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 22px 0;scrollbar-width:none}
 .pthumbs::-webkit-scrollbar{display:none}
 .pthumbs img{width:54px;height:66px;object-fit:contain;background:#fff;border:1px solid var(--line2);border-radius:9px;padding:3px;cursor:pointer;flex:none}
@@ -446,7 +446,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .cmodal .btn{margin-top:18px}
 
 #v-produit{padding-bottom:92px}
-.pv .pvnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);display:none;place-items:center;font-size:24px;line-height:1;color:var(--ink);cursor:pointer;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.16);padding-bottom:3px}
+.annbar .annmq{display:inline-block;white-space:nowrap;animation:annmq 22s linear infinite}@keyframes annmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}.qc{justify-content:flex-start;min-height:0;padding:14px 12px;gap:8px}.qa{gap:8px;padding:4px 16px}.qc .t{font-size:13.5px;line-height:1.15}.qc .i{width:34px;height:34px}.qc .s{margin-top:0}.pv .pvnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);display:none;place-items:center;font-size:24px;line-height:1;color:var(--ink);cursor:pointer;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.16);padding-bottom:3px}
 .pv .pvprev{left:14px}
 .pv .pvnext{right:14px}
 .pv .pvcount{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(27,20,13,.62);color:#fff;font-size:11px;letter-spacing:.05em;padding:4px 11px;border-radius:20px;display:none;z-index:5;backdrop-filter:blur(4px)}
@@ -463,7 +463,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <button class="ic icw" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="cartN">0</span></button>
     </div>
   </div>
-  <div class="annbar">Livraison offerte dès 140 € · France &amp; Belgique · Retours sous 14 j</div>
+  <div class="annbar"><span class="annmq">Livraison offerte dès 140 € · France &amp; Belgique · Retours sous 14 jours · Paiement 100% sécurisé · Livraison offerte dès 140 € · France &amp; Belgique · Retours sous 14 jours · Paiement 100% sécurisé · </span></div>
   <div class="scroll" id="scroll">
     <section class="view on" id="v-accueil">
       <div class="hero"><video class="herov" autoplay muted loop playsinline preload="auto" poster="https://lespassionnez.com/cdn/shop/files/preview_images/db5e9044b6ce4323ae3dcaf9fdf6bc31.thumbnail.0000000000_small.jpg?v=1797783127"><source src="https://lespassionnez.com/cdn/shop/videos/c/vp/db5e9044b6ce4323ae3dcaf9fdf6bc31/db5e9044b6ce4323ae3dcaf9fdf6bc31.HD-1080p-7.2Mbps-105941190.mp4?v=0" type="video/mp4"></video><div class="ov"></div>
@@ -471,7 +471,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <div class="mcard"><div class="lab">CARTE MEMBRE · CARTE PASSIONNEZ</div><div class="pts">4 <span>/ 12 tampons</span></div><div class="bar"><i style="width:33%"></i></div><div class="nx">Plus que 2 tampons → <b>un 10 ml offert</b></div></div>
       <div class="qa">
         <button class="qc" onclick="go('conseil')"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></div><div><div class="t">Diagnostic</div><div class="s">Votre profil</div></div></button>
-        <button class="qc" onclick="go('conseil');accordTab()"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></div><div><div class="t">Accord proche</div><div class="s">D'un parfum aimé</div></div></button>
+        <button class="qc" onclick="go('conseil');accordTab()"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></div><div><div class="t">Accord proche</div><div class="s">Parfum aimé</div></div></button>
         <button class="qc" onclick="go('coffret')"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 9h16v11H4zM4 9l2-4h12l2 4M12 5v15"/></svg></div><div><div class="t">Coffret</div><div class="s">Sur mesure</div></div></button>
       </div>
       <div class="sec"><div class="rowb"><div class="k">Nos familles</div><button class="seelink" onclick="go('boutique')">Tout voir ›</button></div></div>
