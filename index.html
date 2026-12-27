@@ -340,7 +340,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .bcar-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
 .bcar-dots i.on{background:#fff}
 .center{transition:transform .32s cubic-bezier(.3,.8,.3,1)}
-.center.down{transform:translateX(-50%) translateY(140px)}
+.center.down{transform:translateX(-50%) scale(.5)}
 .pthumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 22px 0;scrollbar-width:none}
 .pthumbs::-webkit-scrollbar{display:none}
 .pthumbs img{width:54px;height:66px;object-fit:contain;background:#fff;border:1px solid var(--line2);border-radius:9px;padding:3px;cursor:pointer;flex:none}
@@ -446,6 +446,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .cmodal .btn{margin-top:18px}
 
 #v-produit{padding-bottom:92px}
+.pv .pvnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);display:none;place-items:center;font-size:24px;line-height:1;color:var(--ink);cursor:pointer;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.16);padding-bottom:3px}
+.pv .pvprev{left:14px}
+.pv .pvnext{right:14px}
+.pv .pvcount{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(27,20,13,.62);color:#fff;font-size:11px;letter-spacing:.05em;padding:4px 11px;border-radius:20px;display:none;z-index:5;backdrop-filter:blur(4px)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F7F1E7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Les Passionnez"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
@@ -491,7 +495,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <div class="pv"><button class="back" onclick="go('boutique')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="sh pvfav" id="pvFav" onclick="toggleFavP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></button>
         <button class="sh" onclick="shareP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6h14v-6"/></svg></button>
-        <img id="pv-img" src="" alt=""><div class="tag" id="pv-tag">OFFRE SPÉCIALE</div></div>
+        <img id="pv-img" src="" alt=""><div class="tag" id="pv-tag">OFFRE SPÉCIALE</div><button class="pvnav pvprev" onclick="pvNav(-1)" aria-label="image precedente">‹</button><button class="pvnav pvnext" onclick="pvNav(1)" aria-label="image suivante">›</button><div class="pvcount" id="pvCount"></div></div>
       <div class="pthumbs" id="pv-thumbs" style="display:none"></div>
       <div class="pbody">
         <div class="k" id="pv-maison">MAISON</div>
@@ -564,7 +568,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   </div>
 
   <div class="buybar" id="buybar" style="display:none"><div class="pz"><span class="p" id="pv-price">—</span><span class="o" id="pv-old"></span></div>
-        <button class="btn ghost" id="pv-sampbtn" onclick="addSample()" style="padding:14px 16px">Échantillon</button>
+        
         <button class="btn gold" onclick="addCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5v14"/></svg>Panier</button></div>
   <div class="ssheet" id="ssheet"><div class="ssh-top"><input id="sInput" class="field" placeholder="Parfum, maison, famille, note…" oninput="runSearch()"><button class="ssh-x" onclick="closeSearch()">Fermer</button></div><div id="sRes"></div></div>
   <div class="ssheet" id="cartsheet"><div class="ssh-top"><div class="h2" style="flex:1;margin:0">Votre panier</div><button class="ssh-x" onclick="closeCart()">Fermer</button></div><div id="cartItems"></div><div id="cartFoot" style="display:none;position:sticky;bottom:0;background:var(--paper);padding-top:14px;border-top:1px solid var(--line2);margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><span class="k">Total</span><span class="serif" id="cartTotal" style="font-size:24px">0 €</span></div><button class="btn gold" style="width:100%;justify-content:center" onclick="checkout()">Passer commande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m9 6 6 6-6 6"/></svg></button><div class="note" style="text-align:center;margin-top:8px">Paiement sécurisé sur lespassionnez.com</div></div></div>
@@ -650,12 +654,12 @@ function openP(id){const p=P.find(x=>x.id===id);curP=p;curFmt=0;if(window.closeS
  const reco=P.filter(x=>x.fam===p.fam&&x.id!==p.id).concat(P.filter(x=>x.id!==p.id)).slice(0,6);$("#pv-reco").innerHTML=reco.map(card).join("");
  renderThumbs(p);go('produit');$("#scroll").scrollTop=0;}
 function setFmt(i){curFmt=i;document.querySelectorAll('#pv-fmt button').forEach((b,k)=>b.classList.toggle('on',k===i));updPrice();}
-function updPrice(){var p=curP;var v=(p.vars&&p.vars[curFmt])?p.vars[curFmt]:{price:p.price};$("#pv-price").textContent=v.price+" €";$("#pv-old").textContent="";$("#pv-sampbtn").style.display="flex";}
+function updPrice(){var p=curP;var v=(p.vars&&p.vars[curFmt])?p.vars[curFmt]:{price:p.price};$("#pv-price").textContent=v.price+" €";$("#pv-old").textContent="";}
 function renderJournal(){$("#journalList").innerHTML=JOURNAL.map(a=>`<div class="art"><div class="im"><img src="${IMGS[a.img]}" alt=""></div><div class="k">${a.k}</div><h3>${a.t}</h3><p>${a.p}</p></div>`).join("");}
 function renderMaisons(){var ms=MAISONS.filter(Boolean).slice().sort(function(a,b){return a.localeCompare(b,"fr");});var letters=[];ms.forEach(function(m){var l=m[0].toUpperCase();if(letters.indexOf(l)<0)letters.push(l);});document.getElementById("noteChips").innerHTML=letters.map(function(l){return '<button class="chip sm" onclick="document.getElementById(\'ml-'+l+'\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+l+'</button>';}).join("");var html="";letters.forEach(function(l){html+='<div class="malpha" id="ml-'+l+'">'+l+'</div>';ms.filter(function(m){return m[0].toUpperCase()===l;}).forEach(function(m){var n=P.filter(function(p){return p.maison===m;}).length;html+='<button class="mh" onclick="setMaison('+JSON.stringify(m).replace(/"/g,"&quot;")+')"><div><div class="n">'+m+'</div><div class="mm">'+n+' parfum'+(n>1?"s":"")+'</div></div><svg viewBox="0 0 24 24" fill="none" stroke="#9A7B46" width="16"><path d="m9 6 6 6-6 6"/></svg></button>';});});document.getElementById("maisonsGrid").innerHTML=html;}
 function setMaison(m){curFilter="Tout";go('boutique');$("#shopCount").textContent=P.filter(p=>p.maison===m).length+" parfums";$("#shopGrid").innerHTML=P.filter(p=>p.maison===m).map(card).join("")||'<div class="note">Catalogue synchronisé depuis la boutique.</div>';toast(m);}
 let cofSel=new Set(),cofSize=5,cofMaison="Toutes";
-function renderCoffret(){$("#cofSize").innerHTML=[5,10].map(function(s){return '<button class="chip sm '+(s===cofSize?"on":"")+'" onclick="setCofSize('+s+')">Coffret de '+s+'</button>';}).join("");var ms=["Toutes"].concat(MAISONS.filter(Boolean).slice().sort(function(a,b){return a.localeCompare(b,"fr");}));$("#cofMaisons").innerHTML=ms.map(function(m){return '<button class="chip '+(m===cofMaison?"on":"")+'" onclick="setCofMaison('+JSON.stringify(m).replace(/"/g,"&quot;")+')">'+m+'</button>';}).join("");var list=cofMaison==="Toutes"?P:P.filter(function(p){return p.maison===cofMaison;});$("#cofList").innerHTML='<div class="cofgrid">'+list.map(function(p){return '<button class="cofc '+(cofSel.has(p.id)?"on":"")+'" id="cof-'+p.id+'" onclick="cofPick('+p.id+')"><div class="v"><img src="'+p.img+'"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="m5 12 5 5 9-10"/></svg></span></div><div class="nm">'+p.name+'</div><div class="mn">'+p.maison+'</div></button>';}).join("")+'</div>';upCof();}
+function renderCoffret(){$("#cofSize").innerHTML=[5,10].map(function(s){return '<button class="chip sm '+(s===cofSize?"on":"")+'" onclick="setCofSize('+s+')">Coffret de '+s+'</button>';}).join("");var ms=["Toutes"].concat(MAISONS.filter(Boolean).slice().sort(function(a,b){return a.localeCompare(b,"fr");}));$("#cofMaisons").innerHTML=ms.map(function(m){return '<button class="chip '+(m===cofMaison?"on":"")+'" onclick="setCofMaison('+JSON.stringify(m).replace(/"/g,"&quot;")+')">'+m+'</button>';}).join("");var _elig=P.filter(function(p){var s=((p.handle||"")+" "+(p.name||"")).toLowerCase();return !/coffret|carte.?cadeau|echantillon|échantillon|decouverte|découverte|sample|gift|coffret-a-composer/.test(s);});var list=cofMaison==="Toutes"?_elig:_elig.filter(function(p){return p.maison===cofMaison;});$("#cofList").innerHTML='<div class="cofgrid">'+list.map(function(p){return '<button class="cofc '+(cofSel.has(p.id)?"on":"")+'" id="cof-'+p.id+'" onclick="cofPick('+p.id+')"><div class="v"><img src="'+p.img+'"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="m5 12 5 5 9-10"/></svg></span></div><div class="nm">'+p.name+'</div><div class="mn">'+p.maison+'</div></button>';}).join("")+'</div>';upCof();}
 function setCofSize(s){cofSize=s;if(cofSel.size>s){cofSel=new Set(Array.from(cofSel).slice(0,s));}renderCoffret();}
 function setCofMaison(m){cofMaison=m;renderCoffret();}
 function cofPick(id){if(cofSel.has(id))cofSel.delete(id);else{if(cofSel.size>=cofSize){toast(cofSize+" échantillons maximum");return;}cofSel.add(id);}var el=document.getElementById("cof-"+id);if(el)el.classList.toggle("on",cofSel.has(id));upCof();}
@@ -835,6 +839,28 @@ async function doRecover(btn){
 function renderAcct(){renderCard();}
 function renderLadder(){}
 try{refreshCard();}catch(e){}
+
+
+
+/* galerie image fiche produit : fleches + compteur */
+var PVIMGS=[],PVIDX=0;
+function pvShow(){
+  var img=document.getElementById("pv-img");if(img)img.src=PVIMGS[PVIDX];
+  var multi=PVIMGS.length>1;
+  var c=document.getElementById("pvCount");if(c){c.textContent=(PVIDX+1)+" / "+PVIMGS.length;c.style.display=multi?"block":"none";}
+  document.querySelectorAll(".pv .pvnav").forEach(function(b){b.style.display=multi?"grid":"none";});
+  document.querySelectorAll("#pv-thumbs img").forEach(function(x,i){x.classList.toggle("on",i===PVIDX);});
+}
+function pvNav(d){if(PVIMGS.length<2)return;PVIDX=(PVIDX+d+PVIMGS.length)%PVIMGS.length;pvShow();}
+function swapImg(u,el){var i=PVIMGS.indexOf(u);if(i>=0){PVIDX=i;}pvShow();}
+function renderThumbs(p){
+  var th=document.getElementById("pv-thumbs");
+  if(th){
+    if(p.imgs&&p.imgs.length>1){th.style.display="flex";th.innerHTML=p.imgs.slice(0,8).map(function(u){return '<img src="'+u+'" onclick="swapImg(\''+u+'\',this)">';}).join("");}
+    else{th.style.display="none";th.innerHTML="";}
+  }
+  PVIMGS=(p.imgs&&p.imgs.length?p.imgs.slice(0,8):[p.img]);PVIDX=0;pvShow();
+}
 
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
