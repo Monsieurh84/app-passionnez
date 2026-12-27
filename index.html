@@ -803,7 +803,7 @@ function cardLogout(){_lrem("pz_card");CLIENT=null;renderCard();toast("Carte dé
 function openCardForm(mode){
   var m=document.getElementById("cardModal"),bd=document.getElementById("cardModalBody");
   if(mode==="rec"){
-    bd.innerHTML='<div class="cm-h">Retrouver ma carte</div><div class="cm-s">Avec votre numéro de carte et votre téléphone.</div><label class="cm-l">Numéro de carte</label><input class="cm-i" id="f_card" placeholder="LP-00042" autocomplete="off"><label class="cm-l">Téléphone</label><input class="cm-i" id="f_phone" inputmode="tel" placeholder="06 12 34 56 78"><div class="cm-err" id="f_err"></div><button class="btn" style="width:100%" onclick="doRecover(this)">Retrouver ma carte</button><button class="cm-alt" onclick="openCardForm(\'new\')">Je n’ai pas encore de carte →</button>';
+    bd.innerHTML='<div class="cm-h">Retrouver ma carte</div><div class="cm-s">Avec votre téléphone <b>ou</b> votre e-mail — pas besoin du numéro de carte.</div><label class="cm-l">Téléphone</label><input class="cm-i" id="f_phone" inputmode="tel" placeholder="06 12 34 56 78"><label class="cm-l">ou E-mail</label><input class="cm-i" id="f_email" inputmode="email" placeholder="vous@email.com"><div class="cm-err" id="f_err"></div><button class="btn" style="width:100%" onclick="doRecover(this)">Retrouver ma carte</button><button class="cm-alt" onclick="openCardForm(\'new\')">Je n’ai pas encore de carte →</button>';
   } else {
     bd.innerHTML='<div class="cm-h">Créer ma carte</div><div class="cm-s">Gratuit. Vos tampons vous suivent en boutique et sur le site.</div><label class="cm-l">Prénom</label><input class="cm-i" id="f_first" autocomplete="given-name"><label class="cm-l">Nom</label><input class="cm-i" id="f_last" autocomplete="family-name"><label class="cm-l">Téléphone</label><input class="cm-i" id="f_phone" inputmode="tel" placeholder="06 12 34 56 78"><label class="cm-l">E-mail (optionnel)</label><input class="cm-i" id="f_email" inputmode="email"><label class="cm-l">Anniversaire — jour/mois (optionnel)</label><input class="cm-i" id="f_bd" placeholder="14/01"><div class="cm-err" id="f_err"></div><button class="btn" style="width:100%" onclick="doSignup(this)">Créer ma carte</button><button class="cm-alt" onclick="openCardForm(\'rec\')">J’ai déjà une carte →</button>';
   }
@@ -823,13 +823,13 @@ async function doSignup(btn){
   else{_cerr(j&&j.error?j.error:"Création impossible pour le moment.");}
 }
 async function doRecover(btn){
-  var card=_cv("f_card").toUpperCase(),phone=_cv("f_phone");
-  if(!card||!phone){_cerr("Numéro de carte et téléphone requis.");return;}
+  var phone=_cv("f_phone"),email=_cv("f_email");
+  if(!phone&&!email){_cerr("Indiquez votre téléphone ou votre e-mail.");return;}
   _cerr("");if(btn){btn.disabled=true;btn.textContent="Recherche…";}
-  var j=await pzApi("client/recover",{cardNo:card,phone:phone});
+  var j=await pzApi("client/find",{phone:phone,email:email});
   if(btn){btn.disabled=false;btn.textContent="Retrouver ma carte";}
   if(j&&j.ok){_lsset("pz_card",j.client.token);CLIENT=j.client;closeCardModal();go("compte");renderCard();toast("Carte retrouvée !");}
-  else{_cerr(j&&j.error?j.error:"Carte introuvable avec ces informations.");}
+  else{_cerr(j&&j.error?j.error:"Aucune carte trouvée avec ces informations.");}
 }
 /* overrides (dernière déclaration = prioritaire via hoisting) */
 function renderAcct(){renderCard();}
