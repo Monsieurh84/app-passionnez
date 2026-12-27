@@ -450,7 +450,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .pv .pvprev{left:14px}
 .pv .pvnext{right:14px}
 .pv .pvcount{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(27,20,13,.62);color:#fff;font-size:11px;letter-spacing:.05em;padding:4px 11px;border-radius:20px;display:none;z-index:5;backdrop-filter:blur(4px)}
-</style>
+.pzwelc{position:fixed;inset:0;z-index:140;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .28s;pointer-events:none}.pzwelc.on{opacity:1;pointer-events:auto}.pzwelc .pzwelc-scrim{position:absolute;inset:0;background:rgba(27,20,13,.5);backdrop-filter:blur(2px)}.pzwelc .pzwelc-card{position:relative;width:100%;max-width:460px;margin:0;background:var(--paper);border-radius:24px 24px 0 0;padding:30px 24px calc(26px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -18px 46px -12px rgba(0,0,0,.34);transform:translateY(20px);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.pzwelc.on .pzwelc-card{transform:translateY(0)}.pzwelc .pzwelc-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}.pzwelc .pzwelc-h{font-family:var(--serif);font-size:27px;color:var(--ink);margin-bottom:8px}.pzwelc .pzwelc-s{font-size:13.5px;line-height:1.6;color:var(--sub);margin-bottom:20px}</style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F7F1E7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Les Passionnez"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
@@ -861,6 +861,19 @@ function renderThumbs(p){
   }
   PVIMGS=(p.imgs&&p.imgs.length?p.imgs.slice(0,8):[p.img]);PVIDX=0;pvShow();
 }
+
+
+
+/* message unique "Nouveau" a la premiere ouverture de la nouvelle version */
+function pzWelcome(){
+  try{if(localStorage.getItem('pz_welcome'))return;}catch(e){return;}
+  var w=document.createElement('div');w.className='pzwelc';
+  w.innerHTML='<div class="pzwelc-scrim" onclick="pzWelcClose()"></div><div class="pzwelc-card"><div class="pzwelc-k">NOUVEAU</div><div class="pzwelc-h">Votre app évolue</div><div class="pzwelc-s">Commandez désormais <b>directement dans l’app</b>, parcourez tout le catalogue, et retrouvez votre <b>carte de fidélité</b> et vos cadeaux à tout moment.</div><button class="btn" style="width:100%" onclick="pzWelcClose()">Découvrir la boutique</button></div>';
+  document.body.appendChild(w);
+  requestAnimationFrame(function(){w.classList.add("on");});
+}
+function pzWelcClose(){try{localStorage.setItem("pz_welcome","1");}catch(e){}var w=document.querySelector(".pzwelc");if(w){w.classList.remove("on");setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w);},280);}}
+try{setTimeout(pzWelcome,700);}catch(e){}
 
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
